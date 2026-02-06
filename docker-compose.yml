@@ -1,0 +1,47 @@
+services:
+  inspoflow-db-worker:
+    build: .
+    image: inspoflow-v1:latest
+    restart: unless-stopped
+
+    # 推荐做法：
+    # - config.toml 只放非敏感配置（provider/model/timeout 等）
+    # - API Key / DATABASE_URL 用环境变量注入（更适合 Docker/K8s Secret）
+    environment:
+      INSPOFLOW_LLM_PROVIDER: ${INSPOFLOW_LLM_PROVIDER:-}
+      VERTEX_API_KEY: ${VERTEX_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      VOLCENGINE_API_KEY: ${VOLCENGINE_API_KEY:-}
+      ANYAIGC_API_KEY: ${ANYAIGC_API_KEY:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+
+    volumes:
+      # 把你的生产配置文件放到仓库外更安全，例如 /etc/inspoflow/config.toml
+      - ${CONFIG_PATH:-./config.toml}:/etc/inspoflow/config.toml:ro
+      - ${OUTPUT_DIR:-./output}:/data/inspoflow/output
+
+    # 覆盖默认 CMD，显式传入 database-url，避免把 DB 账号写进 config.toml
+    command: >
+      inspoflow-db-worker
+      --config /etc/inspoflow/config.toml
+      --database-url ${DATABASE_URL}
+      --batch-size ${BATCH_SIZE:-5}
+      --poll-interval ${POLL_INTERVAL:-2}
+
+  # One-off CLI job (optional): docker compose --profile cli run --rm inspoflow-cli <args...>
+  inspoflow-cli:
+    profiles: ["cli"]
+    build: .
+    image: inspoflow-v1:latest
+    entrypoint: ["inspoflow"]
+    volumes:
+      - ${CONFIG_PATH:-./config.toml}:/etc/inspoflow/config.toml:ro
+      - ${INPUT_DIR:-./input}:/data/inspoflow/input:ro
+      - ${OUTPUT_DIR:-./output}:/data/inspoflow/output
+    command:
+      - /data/inspoflow/input/daming_ep01.txt
+      - --config
+      - /etc/inspoflow/config.toml
+      - --output
+      - /data/inspoflow/output
+

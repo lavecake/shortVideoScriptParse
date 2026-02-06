@@ -7,6 +7,7 @@ v3 变更：
 
 from __future__ import annotations
 
+import os
 import sys
 from dataclasses import dataclass, field
 
@@ -106,9 +107,8 @@ class Config:
     def api_key(self) -> str:
         """根据 provider 获取对应的 API Key
         
-        优先级: config.toml > 默认值(空)
+        优先级: Env > config.toml > 默认值(空)
         """
-        # 仅从配置对象获取（不读取环境变量）
         provider_config_keys = {
             "vertex": self.llm.vertex_api_key,
             "openrouter": self.llm.openrouter_api_key,
@@ -124,7 +124,7 @@ class Config:
 
 
 def load_config(config_path: Path | str = "config.toml") -> Config:
-    """加载配置，优先级：config.toml > 默认值"""
+    """加载配置，优先级：Env > config.toml > 默认值"""
     cfg = Config()
 
     config_path = Path(config_path)
@@ -143,7 +143,43 @@ def load_config(config_path: Path | str = "config.toml") -> Config:
             data = tomllib.load(f)
         cfg = _merge_config(cfg, data)
 
+    _apply_env_overrides(cfg)
     return cfg
+
+
+def _apply_env_overrides(cfg: Config) -> None:
+    """Apply env vars on top of config.toml.
+
+    This is mainly for production deployments (Docker/K8s) where secrets should
+    not be written into files.
+    """
+
+    def _get(name: str) -> str:
+        return (os.environ.get(name) or "").strip()
+
+    if provider := _get("INSPOFLOW_LLM_PROVIDER"):
+        cfg.llm.provider = provider
+
+    if key := _get("VERTEX_API_KEY"):
+        cfg.llm.vertex_api_key = key
+
+    if key := _get("OPENROUTER_API_KEY"):
+        cfg.llm.openrouter_api_key = key
+
+    # Prefer VOLCENGINE_API_KEY, but accept ARK_API_KEY as legacy alias.
+    if key := _get("VOLCENGINE_API_KEY"):
+        cfg.llm.volcengine_api_key = key
+    elif key := _get("ARK_API_KEY"):
+        cfg.llm.volcengine_api_key = key
+
+    # Prefer ANYAIGC_API_KEY, but accept OPENAI_API_KEY as a convenient fallback.
+    if key := _get("ANYAIGC_API_KEY"):
+        cfg.llm.anyaigc_api_key = key
+    elif key := _get("OPENAI_API_KEY"):
+        cfg.llm.anyaigc_api_key = key
+
+    if db_url := _get("DATABASE_URL"):
+        cfg.db.database_url = db_url
 
 
 def _merge_config(cfg: Config, data: dict[str, Any]) -> Config:

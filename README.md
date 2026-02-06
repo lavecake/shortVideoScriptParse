@@ -23,7 +23,11 @@ pip install -e .
 
 ### 配置 config.toml（推荐）
 
-本项目默认**只从 `config.toml` 读取** LLM Provider / API Key / DATABASE_URL（不再依赖环境变量）。
+本项目默认从 `config.toml` 读取 LLM Provider / Model / DATABASE_URL。
+
+生产环境（Docker/K8s）推荐把 **API Key / DATABASE_URL 用环境变量注入**（Secret/CI 注入更安全），环境变量会覆盖 `config.toml`（优先级：Env > config.toml > 默认值）。
+
+常用环境变量：`INSPOFLOW_LLM_PROVIDER`、`VERTEX_API_KEY`、`OPENROUTER_API_KEY`、`VOLCENGINE_API_KEY`、`ANYAIGC_API_KEY`、`DATABASE_URL`。
 
 ```bash
 cp config.example.toml config.toml
@@ -34,7 +38,6 @@ cp config.example.toml config.toml
 ```toml
 [llm]
 provider = "openrouter"
-openrouter_api_key = "your-openrouter-key"
 openrouter_model = "google/gemini-3-flash-preview"
 ```
 
@@ -56,7 +59,7 @@ python -m inspoflow_v1 input/daming_ep01.txt \
 
 ## 生产环境启动
 
-本项目没有 HTTP API Server（核心是 CLI + DB Worker），生产环境常见两种启动方式：
+本项目没有 HTTP API Server（核心是 CLI + DB Worker），生产环境常见几种启动方式：
 
 ### 方式 A：一次性 CLI 任务（离线/批处理）
 
@@ -67,7 +70,7 @@ python -m inspoflow_v1 input/daming_ep01.txt \
 inspoflow input/daming_ep01.txt --config /etc/inspoflow/config.toml --output /data/inspoflow/output
 ```
 
-确保 `/etc/inspoflow/config.toml` 里配置了 `[llm]` 的 `provider` + `*_api_key`。
+确保 `/etc/inspoflow/config.toml` 里配置了 `[llm].provider`（以及对应的 model/base_url 等）。API Key / DATABASE_URL 建议用环境变量注入（也可写在 config.toml 里）。
 
 ### 方式 B：常驻 DB Worker（消费 Postgres 队列）
 
@@ -79,6 +82,45 @@ inspoflow-db-worker --config /etc/inspoflow/config.toml --batch-size 5 --poll-in
 
 # 或者：只跑一轮后退出（适合 Cron / 任务调度）
 inspoflow-db-worker --config /etc/inspoflow/config.toml --once
+```
+
+### 方式 C：Docker / Docker Compose（推荐）
+
+仓库已提供 `Dockerfile` + `docker-compose.yml`，适合生产用 Docker 部署常驻 DB Worker（也支持 one-off CLI 任务）。
+
+1) 准备配置（建议把真实配置放仓库外，例如宿主机 `/etc/inspoflow/config.toml`；compose 可用 `CONFIG_PATH` 指向宿主机路径）：
+
+```bash
+cp config.example.toml config.toml
+# 编辑 config.toml：设置 provider/model/base_url 等非敏感项（不要提交真实 Key）
+```
+
+如果你把配置放在仓库外（宿主机路径），启动前设置：
+
+```bash
+export CONFIG_PATH="/etc/inspoflow/config.toml"   # 宿主机路径
+export OUTPUT_DIR="/data/inspoflow/output"        # 宿主机路径（可选）
+export INPUT_DIR="/data/inspoflow/input"          # 宿主机路径（仅 CLI service 用到，可选）
+```
+
+2) 注入敏感配置（示例：OpenRouter + Postgres）：
+
+```bash
+export OPENROUTER_API_KEY="..."
+export DATABASE_URL="postgresql://user:pass@host:5432/dbname?sslmode=require"
+```
+
+3) 启动 worker：
+
+```bash
+docker compose up -d --build
+docker compose logs -f inspoflow-db-worker
+```
+
+4) 运行一次性 CLI 任务（可选）：
+
+```bash
+docker compose --profile cli run --rm inspoflow-cli /data/inspoflow/input/daming_ep01.txt --config /etc/inspoflow/config.toml --output /data/inspoflow/output
 ```
 
 ### systemd 示例（推荐）

@@ -1,9 +1,14 @@
 # InspoFlow 配置文件示例（可提交到 Git）
-# 优先级：CLI 参数 > config.toml > 默认值
+# 优先级：CLI 参数 > 环境变量 > config.toml > 默认值
 #
 # 建议做法：
 # - 本文件用于示例/模板
 # - 生产环境建议把真实配置放到仓库外（例如 /etc/inspoflow/config.toml）
+#
+# 生产环境更推荐用环境变量注入敏感信息（会覆盖本文件）：
+# - INSPOFLOW_LLM_PROVIDER
+# - VERTEX_API_KEY / OPENROUTER_API_KEY / VOLCENGINE_API_KEY / ANYAIGC_API_KEY
+# - DATABASE_URL
 
 [llm]
 # 供应商: "vertex" (推荐) | "openrouter" | "volcengine" | "anyaigc"
