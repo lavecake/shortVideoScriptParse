@@ -20,11 +20,13 @@ services:
       - ${CONFIG_PATH:-./config.toml}:/etc/inspoflow/config.toml:ro
       - ${OUTPUT_DIR:-./output}:/data/inspoflow/output
 
-    # 覆盖默认 CMD，显式传入 database-url，避免把 DB 账号写进 config.toml
+    # 覆盖默认 CMD：不传 --database-url，避免 compose 在宿主机做变量替换导致空值报错；
+    # 连接串可放在：
+    # - config.toml 的 [db].database_url
+    # - 或容器环境变量 DATABASE_URL（推荐用 Secret 注入）
     command: >
       inspoflow-db-worker
       --config /etc/inspoflow/config.toml
-      --database-url ${DATABASE_URL}
       --batch-size ${BATCH_SIZE:-5}
       --poll-interval ${POLL_INTERVAL:-2}
 
@@ -44,4 +46,3 @@ services:
       - /etc/inspoflow/config.toml
       - --output
       - /data/inspoflow/output
-
