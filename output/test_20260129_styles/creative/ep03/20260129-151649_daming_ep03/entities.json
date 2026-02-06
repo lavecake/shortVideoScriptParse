@@ -1,0 +1,496 @@
+{
+  "episodes": {
+    "1": {
+      "title": "第三集",
+      "entities": {
+        "CHAR_001": {
+          "id": "CHAR_001",
+          "type": "character",
+          "name": "李景隆",
+          "aliases": [
+            "二丫头",
+            "公爷",
+            "保儿"
+          ],
+          "brief": "曹国公李文忠长子，心思敏捷，继承爵位的年轻人",
+          "evidence_excerpts": [
+            "额头一片乌青",
+            "脑门都肿了",
+            "这小子，真他妈机灵",
+            "你以前呀....有些轻佻",
+            "你今儿比以前稳重了许多"
+          ],
+          "identity": "曹国公世子",
+          "gender": "男",
+          "age": "青年",
+          "appearance": "额头因连续重重叩首而呈现一片乌青、甚至红肿。",
+          "attire": "丧期服饰（从身份推理），作为勋贵之后，平日或有轻佻之气，此时则显得稳重。",
+          "demeanor": "机灵敏捷，言辞谨慎，守礼且显孝心，在皇帝面前表现得淳朴厚道。"
+        },
+        "CHAR_002": {
+          "id": "CHAR_002",
+          "type": "character",
+          "name": "朱元璋",
+          "aliases": [
+            "老爷子",
+            "皇上",
+            "洪武皇帝",
+            "老朱",
+            "咱"
+          ],
+          "brief": "大明开国皇帝，威严深重且重视亲情",
+          "evidence_excerpts": [
+            "皱眉低头",
+            "背着手道",
+            "目光好似刀子一样的落在他的身上",
+            "朱元璋也是潸然泪下"
+          ],
+          "identity": "大明皇帝",
+          "gender": "男",
+          "age": "老年",
+          "appearance": "面色不善，目光犀利如刀。",
+          "attire": "皇帝常服或龙袍（从身份推理）",
+          "demeanor": "威严冷峻，杀伐果断，但在面对子侄晚辈时亦有感性、护短的一面。"
+        },
+        "CHAR_003": {
+          "id": "CHAR_003",
+          "type": "character",
+          "name": "朱标",
+          "aliases": [
+            "太子",
+            "太子爷"
+          ],
+          "brief": "大明皇太子，朱元璋长子，性格宽厚且有政治手腕",
+          "evidence_excerpts": [
+            "不住催促的目光",
+            "已经眯起来了的眼睛",
+            "低声劝谏"
+          ],
+          "identity": "皇太子",
+          "gender": "男",
+          "age": "中年",
+          "appearance": "",
+          "attire": "太子常服（从身份推理）",
+          "demeanor": "温和但有威慑力，眼神深邃，擅长居中调和。"
+        },
+        "CHAR_004": {
+          "id": "CHAR_004",
+          "type": "character",
+          "name": "李文忠",
+          "aliases": [
+            "爹",
+            "父亲"
+          ],
+          "brief": "明朝开国名将，曹国公，朱元璋的外甥",
+          "evidence_excerpts": [
+            "父亲英年早逝",
+            "李文忠之死，其实多多少少也是因为心中悲愤所至",
+            "为人方正",
+            "性子执拗"
+          ],
+          "identity": "曹国公",
+          "gender": "男",
+          "age": "壮年（故去）",
+          "appearance": "英年早逝",
+          "attire": "寿衣（置于棺椁中，从身份推理）",
+          "demeanor": "为人方正，性格执拗，视钱财如粪土，刚强一辈子。"
+        },
+        "CHAR_005": {
+          "id": "CHAR_005",
+          "type": "character",
+          "name": "马皇后",
+          "aliases": [
+            "姑",
+            "舅母"
+          ],
+          "brief": "朱元璋的嫡妻，性格慈爱，已故",
+          "evidence_excerpts": [
+            "除了姑去马皇后之外，谁敢拦着皇上",
+            "马皇后独自垂泪"
+          ],
+          "identity": "皇后",
+          "gender": "女",
+          "age": "已故",
+          "appearance": "",
+          "attire": "",
+          "demeanor": "慈爱，常能劝阻朱元璋杀人。"
+        },
+        "CHAR_006": {
+          "id": "CHAR_006",
+          "type": "character",
+          "name": "李增枝",
+          "aliases": [
+            "二弟"
+          ],
+          "brief": "李文忠次子，李景隆的二弟",
+          "evidence_excerpts": [
+            "年仅七岁的二弟李增枝",
+            "带着泪痕昏昏沉沉的睡去"
+          ],
+          "identity": "勋贵子弟",
+          "gender": "男",
+          "age": "七岁",
+          "appearance": "面庞稚嫩，因哭泣带着泪痕。",
+          "attire": "素服/童子服饰（从身份推理）",
+          "demeanor": "睡容昏昏沉沉。"
+        },
+        "CHAR_007": {
+          "id": "CHAR_007",
+          "type": "character",
+          "name": "李芳英",
+          "aliases": [
+            "三弟"
+          ],
+          "brief": "李文忠三子，聪慧好学",
+          "evidence_excerpts": [
+            "刚满五岁的三弟李芳英",
+            "年幼的李芳英因为读书好"
+          ],
+          "identity": "勋贵子弟",
+          "gender": "男",
+          "age": "五岁",
+          "appearance": "面庞稚嫩，带着泪痕。",
+          "attire": "素服/童子服饰（从身份推理）",
+          "demeanor": ""
+        },
+        "CHAR_008": {
+          "id": "CHAR_008",
+          "type": "character",
+          "name": "李老歪",
+          "aliases": [],
+          "brief": "曹国公府的家仆，老兵出身",
+          "evidence_excerpts": [
+            "守在灵前的李老歪快步上前",
+            "蹑手蹑脚的带着几名曹国公的老兵"
+          ],
+          "identity": "家仆/老兵",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "府中仆役装束或旧军装（从身份推理）",
+          "demeanor": "做事蹑手蹑脚，恭敬顺从。"
+        },
+        "CHAR_009": {
+          "id": "CHAR_009",
+          "type": "character",
+          "name": "毕氏",
+          "aliases": [
+            "母亲",
+            "娘"
+          ],
+          "brief": "李文忠之妻，李景隆的母亲",
+          "evidence_excerpts": [
+            "又是眼前一红",
+            "满眼都是心疼",
+            "拿出手帕，轻轻擦拭着李景隆的额头"
+          ],
+          "identity": "曹国公夫人",
+          "gender": "女",
+          "age": "中年",
+          "appearance": "眼眶红肿。",
+          "attire": "丧服，随身携带手帕。",
+          "demeanor": "沉稳，爱子心切，操持家务的内助。"
+        },
+        "CHAR_010": {
+          "id": "CHAR_010",
+          "type": "character",
+          "name": "朱棡",
+          "aliases": [
+            "三表叔",
+            "晋王"
+          ],
+          "brief": "朱元璋第三子，封于太原",
+          "evidence_excerpts": [
+            "三表叔晋王就藩太原途中，鞭打了他的厨师"
+          ],
+          "identity": "晋王",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "藩王服饰（从身份推理）",
+          "demeanor": ""
+        },
+        "CHAR_011": {
+          "id": "CHAR_011",
+          "type": "character",
+          "name": "李善长",
+          "aliases": [
+            "韩国公"
+          ],
+          "brief": "明朝开国第一功臣，韩国公",
+          "evidence_excerpts": [
+            "韩国公李家一出手，就是整整白银六千两"
+          ],
+          "identity": "韩国公",
+          "gender": "男",
+          "age": "老年",
+          "appearance": "",
+          "attire": "公爵朝服（从身份推理）",
+          "demeanor": ""
+        },
+        "CHAR_012": {
+          "id": "CHAR_012",
+          "type": "character",
+          "name": "胡惟庸",
+          "aliases": [],
+          "brief": "大明末代丞相，因谋逆案被诛",
+          "evidence_excerpts": [
+            "胡惟庸谋逆案"
+          ],
+          "identity": "丞相（已故）",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "",
+          "demeanor": ""
+        },
+        "CHAR_013": {
+          "id": "CHAR_013",
+          "type": "character",
+          "name": "张荣",
+          "aliases": [],
+          "brief": "李文忠麾下的战死部将",
+          "evidence_excerpts": [
+            "百户张荣"
+          ],
+          "identity": "百户",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "",
+          "demeanor": ""
+        },
+        "CHAR_014": {
+          "id": "CHAR_014",
+          "type": "character",
+          "name": "周孝先",
+          "aliases": [],
+          "brief": "李文忠麾下的战死部将",
+          "evidence_excerpts": [
+            "总旗周孝先"
+          ],
+          "identity": "总旗",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "",
+          "demeanor": ""
+        },
+        "CHAR_015": {
+          "id": "CHAR_015",
+          "type": "character",
+          "name": "陈六",
+          "aliases": [],
+          "brief": "李文忠麾下的战死部将",
+          "evidence_excerpts": [
+            "马队千户陈六"
+          ],
+          "identity": "马队千户",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "",
+          "demeanor": ""
+        },
+        "SCENE_001": {
+          "id": "SCENE_001",
+          "type": "scene",
+          "name": "曹国公府",
+          "aliases": [
+            "家中"
+          ],
+          "brief": "大明曹国公李文忠的宅邸",
+          "evidence_excerpts": [
+            "曹国公府内灯火重重，却又寂静无声格外安静",
+            "府中银库",
+            "布库"
+          ],
+          "setting": "规模宏大，设有灵堂、后堂、偏厅。府中银库、布库齐全，但并不奢靡。",
+          "atmosphere": "寂静无声，灯火重重，带有肃穆的丧礼氛围。",
+          "key_elements": [
+            "灯火",
+            "棺椁",
+            "银库",
+            "布库"
+          ]
+        },
+        "SCENE_002": {
+          "id": "SCENE_002",
+          "type": "scene",
+          "name": "灵堂",
+          "aliases": [],
+          "brief": "祭奠李文忠的场所",
+          "evidence_excerpts": [
+            "灵堂中，守灵跪了一天的李景隆",
+            "看着李文忠的棺椁"
+          ],
+          "setting": "停放着李文忠的棺椁，设有一排排守灵的跪垫。",
+          "atmosphere": "悲戚、肃穆，在春寒的风中显得冷清。",
+          "key_elements": [
+            "棺椁",
+            "跪垫",
+            "守灵老兵"
+          ]
+        },
+        "SCENE_003": {
+          "id": "SCENE_003",
+          "type": "scene",
+          "name": "内堂",
+          "aliases": [],
+          "brief": "府邸内部私密的谈话空间",
+          "evidence_excerpts": [
+            "去内堂之中说话"
+          ],
+          "setting": "位于灵堂后方，相对避人耳目。",
+          "atmosphere": "私密、安静。",
+          "key_elements": [
+            "屏风/座席（推理）"
+          ]
+        },
+        "SCENE_004": {
+          "id": "SCENE_004",
+          "type": "scene",
+          "name": "华盖殿",
+          "aliases": [],
+          "brief": "皇宫内皇帝考核皇子功课的殿宇",
+          "evidence_excerpts": [
+            "朱元璋在华盖殿考核朱家龙子龙孙和李家兄弟的功课"
+          ],
+          "setting": "宏伟的宫殿建筑。",
+          "atmosphere": "严肃，充满皇家威仪。",
+          "key_elements": [
+            "书案"
+          ]
+        },
+        "SCENE_005": {
+          "id": "SCENE_005",
+          "type": "scene",
+          "name": "偏厅",
+          "aliases": [],
+          "brief": "府中用于用餐或小叙的次要厅房",
+          "evidence_excerpts": [
+            "偏厅之中，毕氏亲手从食盒中捧出一碗热腾腾的疙瘩汤"
+          ],
+          "setting": "摆放有桌椅，环境相对温馨平实。",
+          "atmosphere": "家庭化，温暖。",
+          "key_elements": [
+            "桌子",
+            "食盒"
+          ]
+        },
+        "PROP_001": {
+          "id": "PROP_001",
+          "type": "prop",
+          "name": "蟒袍",
+          "aliases": [],
+          "brief": "朱元璋赏赐给李景隆的珍贵服饰",
+          "evidence_excerpts": [
+            "赐！赏曹国公李景隆...蟒袍一件！"
+          ],
+          "description": "绣有蟒纹的华贵袍服，明代高级勋贵才能穿着，象征极高的地位与恩宠。",
+          "function": "身份象征"
+        },
+        "PROP_002": {
+          "id": "PROP_002",
+          "type": "prop",
+          "name": "玉罗手帕",
+          "aliases": [],
+          "brief": "朱元璋随身的私人物品，后赠予李芳英",
+          "evidence_excerpts": [
+            "亲手用他随身的玉罗手帕，包了点心让李芳英带回家吃"
+          ],
+          "description": "玉罗材质的高级手帕，皇家专用，曾包过点心。",
+          "function": "传家宝，表达皇恩"
+        },
+        "PROP_003": {
+          "id": "PROP_003",
+          "type": "prop",
+          "name": "账本",
+          "aliases": [],
+          "brief": "记录曹国公府家产与奠仪的册子",
+          "evidence_excerpts": [
+            "曹国公府的大管家，捧着一摞账本",
+            "上面是咱家还有多少结余，中间是今日京城各家勋贵送来的奠仪账册"
+          ],
+          "description": "一摞纸质账册，记载了银钱、田产、铺面及各家送来的奠仪。",
+          "function": "财务管理"
+        },
+        "PROP_004": {
+          "id": "PROP_004",
+          "type": "prop",
+          "name": "战死部将名册",
+          "aliases": [],
+          "brief": "记录追随李文忠战死士兵的名录",
+          "evidence_excerpts": [
+            "跟着你爹南征北战，战死的部将名册",
+            "上面密密麻麻的写着一个又一个的人名"
+          ],
+          "description": "纸质册子，上面写满了百余个名字，代表了李家的军功与责任。",
+          "function": "抚恤依据"
+        },
+        "PROP_005": {
+          "id": "PROP_005",
+          "type": "prop",
+          "name": "疙瘩汤",
+          "aliases": [],
+          "brief": "毕氏亲手为李景隆准备的面食",
+          "evidence_excerpts": [
+            "特意给你煮一碗疙瘩汤",
+            "李景隆从丫鬟的手中接过汤匙"
+          ],
+          "description": "热腾腾的一碗家常面食，装在碗中，由毕氏亲手煮制。",
+          "function": "补充体力，体现母爱"
+        }
+      },
+      "glossary_index": {
+        "李景隆": "CHAR_001",
+        "二丫头": "CHAR_001",
+        "公爷": "CHAR_001",
+        "保儿": "CHAR_001",
+        "朱元璋": "CHAR_002",
+        "老爷子": "CHAR_002",
+        "皇上": "CHAR_002",
+        "洪武皇帝": "CHAR_002",
+        "老朱": "CHAR_002",
+        "咱": "CHAR_002",
+        "朱标": "CHAR_003",
+        "太子": "CHAR_003",
+        "太子爷": "CHAR_003",
+        "李文忠": "CHAR_004",
+        "爹": "CHAR_004",
+        "父亲": "CHAR_004",
+        "马皇后": "CHAR_005",
+        "姑": "CHAR_005",
+        "舅母": "CHAR_005",
+        "李增枝": "CHAR_006",
+        "二弟": "CHAR_006",
+        "李芳英": "CHAR_007",
+        "三弟": "CHAR_007",
+        "李老歪": "CHAR_008",
+        "毕氏": "CHAR_009",
+        "母亲": "CHAR_009",
+        "娘": "CHAR_009",
+        "朱棡": "CHAR_010",
+        "三表叔": "CHAR_010",
+        "晋王": "CHAR_010",
+        "李善长": "CHAR_011",
+        "韩国公": "CHAR_011",
+        "胡惟庸": "CHAR_012",
+        "张荣": "CHAR_013",
+        "周孝先": "CHAR_014",
+        "陈六": "CHAR_015",
+        "曹国公府": "SCENE_001",
+        "家中": "SCENE_001",
+        "灵堂": "SCENE_002",
+        "内堂": "SCENE_003",
+        "华盖殿": "SCENE_004",
+        "偏厅": "SCENE_005",
+        "蟒袍": "PROP_001",
+        "玉罗手帕": "PROP_002",
+        "账本": "PROP_003",
+        "战死部将名册": "PROP_004",
+        "疙瘩汤": "PROP_005"
+      }
+    }
+  }
+}

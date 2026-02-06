@@ -1,0 +1,193 @@
+nohup: ignoring input
+INFO:     Will watch for changes in these directories: ['/home/ubuntu/inspoflow_ai_v1/src']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [3693733] using WatchFiles
+INFO:     Started server process [3693745]
+INFO:     Waiting for application startup.
+2026-02-05 20:47:57,146 - root - INFO - InspoFlow API 启动
+INFO:     Application startup complete.
+2026-02-05 20:49:25,349 - inspoflow_v1.api.routes - INFO - 开始请求/process/upload接口: https://example.com/test.txt
+2026-02-05 20:49:25,349 - inspoflow_v1.api.routes - INFO - 参数: genre: comic, shot_style: faithful, include_prompts: True
+2026-02-05 20:49:25,350 - inspoflow_v1.api.routes - INFO - 开始请求文本 URL: https://example.com/test.txt
+2026-02-05 20:49:27,054 - httpx - INFO - HTTP Request: GET https://example.com/test.txt "HTTP/1.1 404 Not Found"
+INFO:     172.18.0.2:57898 - "POST /api/v1/process/upload?genre=comic&include_prompts=true&shot_style=faithful&url=https%3A%2F%2Fexample.com%2Ftest.txt HTTP/1.1" 400 Bad Request
+2026-02-05 20:54:51,414 - inspoflow_v1.api.routes - INFO - 开始请求/process/upload接口: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-5aird6O6pgyM.txt
+2026-02-05 20:54:51,469 - inspoflow_v1.api.routes - INFO - 参数: genre: realistic, shot_style: faithful, include_prompts: True
+2026-02-05 20:54:51,470 - inspoflow_v1.api.routes - INFO - 开始请求文本 URL: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-5aird6O6pgyM.txt
+2026-02-05 20:54:52,160 - httpx - INFO - HTTP Request: GET https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-5aird6O6pgyM.txt "HTTP/1.1 200 OK"
+2026-02-05 20:54:52,266 - inspoflow_v1.core - INFO - 开始处理文本: 1572 字符
+2026-02-05 20:54:52,360 - inspoflow_v1.core - INFO - === Phase 1: 前置实体提取 ===
+2026-02-05 20:54:52,368 - inspoflow_v1.agents.preprocessor - INFO - EntityPreprocessor: 开始前置实体提取
+2026-02-05 20:55:01,488 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:55:04,377 - inspoflow_v1.agents.preprocessor - INFO - EntityPreprocessor: 提取完成 - 3 角色, 6 场景, 4 物品
+2026-02-05 20:55:04,377 - inspoflow_v1.core - INFO - 生成名词表: 13 个实体
+2026-02-05 20:55:04,377 - inspoflow_v1.core - INFO - === Phase 2: 分镜提取 + 实体详情生成 (并行) ===
+2026-02-05 20:55:04,379 - inspoflow_v1.agents.shot_agent - INFO - ShotAgent: 开始提取分镜 (风格: faithful)
+2026-02-05 20:55:04,381 - inspoflow_v1.agents.entity_agent - INFO - EntityAgent: 开始生成 13 个实体的详情
+2026-02-05 20:55:05,574 - inspoflow_v1.api.routes - INFO - 开始请求/process/upload接口: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-yqcpvDnQncQp.txt
+2026-02-05 20:55:05,575 - inspoflow_v1.api.routes - INFO - 参数: genre: comic, shot_style: faithful, include_prompts: True
+2026-02-05 20:55:05,575 - inspoflow_v1.api.routes - INFO - 开始请求文本 URL: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-yqcpvDnQncQp.txt
+2026-02-05 20:55:05,713 - httpx - INFO - HTTP Request: GET https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-yqcpvDnQncQp.txt "HTTP/1.1 200 OK"
+2026-02-05 20:55:05,714 - inspoflow_v1.core - INFO - 开始处理文本: 2738 字符
+2026-02-05 20:55:05,739 - inspoflow_v1.core - INFO - === Phase 1: 前置实体提取 ===
+2026-02-05 20:55:05,739 - inspoflow_v1.agents.preprocessor - INFO - EntityPreprocessor: 开始前置实体提取
+2026-02-05 20:55:07,371 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 20:55:07,383 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 1/3): Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "code": 400,\n    "message": "User location is not supported for the API use.",\n    "status": "FAILED_PRECONDITION"\n  }\n}\n', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_2V6Uqzv8bsbgApeBt7jEnzc1L4M'}
+2026-02-05 20:55:07,383 - inspoflow_v1.llm_client - INFO - 等待 1s 后重试...
+2026-02-05 20:55:13,689 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 20:55:13,689 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 1/3): Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "code": 400,\n    "message": "User location is not supported for the API use.",\n    "status": "FAILED_PRECONDITION"\n  }\n}\n', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_2V6Uqzv8bsbgApeBt7jEnzc1L4M'}
+2026-02-05 20:55:13,690 - inspoflow_v1.llm_client - INFO - 等待 1s 后重试...
+2026-02-05 20:55:16,818 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:55:17,519 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 20:55:17,520 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 2/3): Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "code": 400,\n    "message": "User location is not supported for the API use.",\n    "status": "FAILED_PRECONDITION"\n  }\n}\n', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_2V6Uqzv8bsbgApeBt7jEnzc1L4M'}
+2026-02-05 20:55:17,520 - inspoflow_v1.llm_client - INFO - 等待 2s 后重试...
+2026-02-05 20:55:18,563 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:55:23,617 - inspoflow_v1.api.routes - INFO - 开始请求/process/upload接口: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-iIbklQORvmbb.txt
+2026-02-05 20:55:23,617 - inspoflow_v1.api.routes - INFO - 参数: genre: comic, shot_style: faithful, include_prompts: True
+2026-02-05 20:55:23,617 - inspoflow_v1.api.routes - INFO - 开始请求文本 URL: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-iIbklQORvmbb.txt
+2026-02-05 20:55:23,737 - httpx - INFO - HTTP Request: GET https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-iIbklQORvmbb.txt "HTTP/1.1 200 OK"
+2026-02-05 20:55:23,738 - inspoflow_v1.core - INFO - 开始处理文本: 2876 字符
+2026-02-05 20:55:23,763 - inspoflow_v1.core - INFO - === Phase 1: 前置实体提取 ===
+2026-02-05 20:55:23,763 - inspoflow_v1.agents.preprocessor - INFO - EntityPreprocessor: 开始前置实体提取
+2026-02-05 20:55:27,002 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 20:55:27,002 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 1/3): Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "code": 400,\n    "message": "User location is not supported for the API use.",\n    "status": "FAILED_PRECONDITION"\n  }\n}\n', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_2V6Uqzv8bsbgApeBt7jEnzc1L4M'}
+2026-02-05 20:55:27,002 - inspoflow_v1.llm_client - INFO - 等待 1s 后重试...
+2026-02-05 20:55:30,146 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:55:30,672 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 20:55:30,672 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 2/3): Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "code": 400,\n    "message": "User location is not supported for the API use.",\n    "status": "FAILED_PRECONDITION"\n  }\n}\n', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_2V6Uqzv8bsbgApeBt7jEnzc1L4M'}
+2026-02-05 20:55:30,672 - inspoflow_v1.llm_client - INFO - 等待 2s 后重试...
+2026-02-05 20:55:31,046 - inspoflow_v1.agents.entity_agent - INFO - EntityAgent: 生成完成 - 13 个实体
+2026-02-05 20:55:43,316 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:55:44,437 - inspoflow_v1.agents.preprocessor - INFO - EntityPreprocessor: 提取完成 - 9 角色, 8 场景, 5 物品
+2026-02-05 20:55:44,437 - inspoflow_v1.core - INFO - 生成名词表: 22 个实体
+2026-02-05 20:55:44,437 - inspoflow_v1.core - INFO - === Phase 2: 分镜提取 + 实体详情生成 (并行) ===
+2026-02-05 20:55:44,437 - inspoflow_v1.agents.shot_agent - INFO - ShotAgent: 开始提取分镜 (风格: faithful)
+2026-02-05 20:55:44,440 - inspoflow_v1.agents.entity_agent - INFO - EntityAgent: 开始生成 22 个实体的详情
+2026-02-05 20:55:48,961 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 3/3): 'NoneType' object is not subscriptable
+2026-02-05 20:55:48,961 - inspoflow_v1.llm_client - INFO - 等待 4s 后重试...
+2026-02-05 20:55:50,399 - inspoflow_v1.agents.shot_agent - INFO - ShotAgent: 提取完成 - 14 个分镜
+2026-02-05 20:55:50,401 - inspoflow_v1.core - INFO - 并行执行完成: 14 分镜, 13 实体详情
+2026-02-05 20:55:50,401 - inspoflow_v1.core - INFO - === Phase 3: 聚合 ===
+2026-02-05 20:55:50,402 - inspoflow_v1.aggregator - INFO - Aggregator: 开始聚合
+2026-02-05 20:55:50,405 - inspoflow_v1.aggregator - INFO - Aggregator: 聚合完成 - 3 角色, 6 场景, 4 物品, 14 分镜
+2026-02-05 20:55:50,405 - inspoflow_v1.core - INFO - === Phase 4: Prompt 生成 ===
+2026-02-05 20:55:50,409 - inspoflow_v1.prompt_generator - INFO - 批量生成角色 prompt: 3 个
+2026-02-05 20:55:52,968 - inspoflow_v1.api.routes - ERROR - 处理失败
+Traceback (most recent call last):
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/api/routes.py", line 254, in process_script
+    result = await loop.run_in_executor(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/home/ubuntu/miniconda3/envs/InspoFlowAI/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/api/routes.py", line 256, in <lambda>
+    lambda: process_text(
+            ~~~~~~~~~~~~^
+        text=request.text,
+        ^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        genre=request.genre,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/core.py", line 122, in process_text
+    preprocess_output = preprocessor.extract(
+        episode_text=text,
+        episode_title=episode_title,
+    )
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/agents/preprocessor.py", line 61, in extract
+    result = call_llm_json(
+        client=self.client,
+    ...<4 lines>...
+        agent="EntityPreprocessor",
+    )
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/llm_client.py", line 352, in call_llm_json
+    response_text, metadata = call_llm_with_metadata(
+                              ~~~~~~~~~~~~~~~~~~~~~~^
+        client, cfg, system_prompt, prompt
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/llm_client.py", line 318, in call_llm_with_metadata
+    raise last_error or RuntimeError("LLM 调用失败")
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/llm_client.py", line 308, in call_llm_with_metadata
+    return _execute_llm_call(client, cfg, messages)
+  File "/home/ubuntu/inspoflow_ai_v1/src/inspoflow_v1/llm_client.py", line 278, in _execute_llm_call
+    content = response.choices[0].message.content or ""
+              ~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
+INFO:     172.18.0.2:52564 - "POST /api/v1/process/upload?genre=comic&include_prompts=true&shot_style=faithful&url=https%3A%2F%2Fif-dev-1318986665.cos.ap-guangzhou.myqcloud.com%2Ffile-iIbklQORvmbb.txt HTTP/1.1" 500 Internal Server Error
+2026-02-05 20:55:54,821 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:55:55,463 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:56:01,053 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:56:09,127 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 1/3): 'NoneType' object is not subscriptable
+2026-02-05 20:56:09,127 - inspoflow_v1.llm_client - INFO - 等待 1s 后重试...
+2026-02-05 20:56:13,112 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:56:25,281 - inspoflow_v1.prompt_generator - INFO - 批量生成场景 prompt: 6 个
+2026-02-05 20:56:27,985 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 20:56:28,534 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 1/3): Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "code": 400,\n    "message": "User location is not supported for the API use.",\n    "status": "FAILED_PRECONDITION"\n  }\n}\n', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_2V6Uqzv8bsbgApeBt7jEnzc1L4M'}
+2026-02-05 20:56:28,534 - inspoflow_v1.llm_client - INFO - 等待 1s 后重试...
+2026-02-05 20:56:29,501 - inspoflow_v1.agents.entity_agent - INFO - EntityAgent: 生成完成 - 22 个实体
+2026-02-05 20:56:40,137 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:56:48,181 - inspoflow_v1.agents.shot_agent - INFO - ShotAgent: 提取完成 - 13 个分镜
+2026-02-05 20:56:48,182 - inspoflow_v1.core - INFO - 并行执行完成: 13 分镜, 22 实体详情
+2026-02-05 20:56:48,182 - inspoflow_v1.core - INFO - === Phase 3: 聚合 ===
+2026-02-05 20:56:48,182 - inspoflow_v1.aggregator - INFO - Aggregator: 开始聚合
+2026-02-05 20:56:48,182 - inspoflow_v1.aggregator - INFO - Aggregator: 聚合完成 - 9 角色, 8 场景, 5 物品, 13 分镜
+2026-02-05 20:56:48,182 - inspoflow_v1.core - INFO - === Phase 4: Prompt 生成 ===
+2026-02-05 20:56:48,183 - inspoflow_v1.prompt_generator - INFO - 批量生成角色 prompt: 9 个
+2026-02-05 20:56:50,816 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:09,667 - inspoflow_v1.prompt_generator - INFO - 批量生成场景 prompt: 8 个
+2026-02-05 20:57:12,481 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:16,620 - inspoflow_v1.prompt_generator - INFO - 批量生成道具 prompt: 4 个
+2026-02-05 20:57:17,146 - inspoflow_v1.api.routes - INFO - 开始请求/process/upload接口: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-YGHdMMMKm1-z.txt
+2026-02-05 20:57:17,146 - inspoflow_v1.api.routes - INFO - 参数: genre: comic, shot_style: faithful, include_prompts: True
+2026-02-05 20:57:17,146 - inspoflow_v1.api.routes - INFO - 开始请求文本 URL: https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-YGHdMMMKm1-z.txt
+2026-02-05 20:57:17,249 - httpx - INFO - HTTP Request: GET https://if-dev-1318986665.cos.ap-guangzhou.myqcloud.com/file-YGHdMMMKm1-z.txt "HTTP/1.1 200 OK"
+2026-02-05 20:57:17,250 - inspoflow_v1.core - INFO - 开始处理文本: 2738 字符
+2026-02-05 20:57:17,275 - inspoflow_v1.core - INFO - === Phase 1: 前置实体提取 ===
+2026-02-05 20:57:17,275 - inspoflow_v1.agents.preprocessor - INFO - EntityPreprocessor: 开始前置实体提取
+2026-02-05 20:57:19,733 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:21,940 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:26,504 - inspoflow_v1.agents.preprocessor - INFO - EntityPreprocessor: 提取完成 - 9 角色, 8 场景, 6 物品
+2026-02-05 20:57:26,505 - inspoflow_v1.core - INFO - 生成名词表: 23 个实体
+2026-02-05 20:57:26,505 - inspoflow_v1.core - INFO - === Phase 2: 分镜提取 + 实体详情生成 (并行) ===
+2026-02-05 20:57:26,505 - inspoflow_v1.agents.shot_agent - INFO - ShotAgent: 开始提取分镜 (风格: faithful)
+2026-02-05 20:57:26,506 - inspoflow_v1.agents.entity_agent - INFO - EntityAgent: 开始生成 23 个实体的详情
+2026-02-05 20:57:28,120 - inspoflow_v1.prompt_generator - INFO - 实体 prompt 生成完成: 13 个（3 次 LLM 调用）
+2026-02-05 20:57:28,121 - inspoflow_v1.prompt_generator - INFO - 批量生成分镜 prompt: 14 个
+2026-02-05 20:57:28,661 - inspoflow_v1.prompt_generator - INFO - 批量生成道具 prompt: 5 个
+2026-02-05 20:57:29,817 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:30,835 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:31,982 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:36,920 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:42,046 - inspoflow_v1.llm_client - WARNING - LLM 调用失败 (尝试 1/3): 'NoneType' object is not subscriptable
+2026-02-05 20:57:42,046 - inspoflow_v1.llm_client - INFO - 等待 1s 后重试...
+2026-02-05 20:57:42,146 - inspoflow_v1.prompt_generator - INFO - 实体 prompt 生成完成: 22 个（3 次 LLM 调用）
+2026-02-05 20:57:42,146 - inspoflow_v1.prompt_generator - INFO - 批量生成分镜 prompt: 13 个
+2026-02-05 20:57:46,197 - inspoflow_v1.prompt_generator - INFO - 分镜 prompt 生成完成: 14 个
+2026-02-05 20:57:46,197 - inspoflow_v1.core - INFO - Prompt 生成完成: 13 实体, 14 分镜
+2026-02-05 20:57:46,198 - inspoflow_v1.core - INFO - === Phase 5: 验证 ===
+2026-02-05 20:57:46,198 - inspoflow_v1.validator - INFO - 验证通过，无警告
+2026-02-05 20:57:46,199 - inspoflow_v1.core - INFO - 处理完成: 14 分镜, 3 角色, 6 场景, 4 物品
+2026-02-05 20:57:46,210 - inspoflow_v1.api.routes - INFO - AI分析完成
+INFO:     172.18.0.2:35850 - "POST /api/v1/process/upload?genre=realistic&include_prompts=true&shot_style=faithful&url=https%3A%2F%2Fif-dev-1318986665.cos.ap-guangzhou.myqcloud.com%2Ffile-5aird6O6pgyM.txt HTTP/1.1" 200 OK
+2026-02-05 20:57:46,506 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:48,854 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 20:57:50,501 - inspoflow_v1.agents.entity_agent - INFO - EntityAgent: 生成完成 - 23 个实体
+2026-02-05 20:58:00,363 - inspoflow_v1.prompt_generator - INFO - 分镜 prompt 生成完成: 13 个
+2026-02-05 20:58:00,363 - inspoflow_v1.core - INFO - Prompt 生成完成: 22 实体, 13 分镜
+2026-02-05 20:58:00,363 - inspoflow_v1.core - INFO - === Phase 5: 验证 ===
+2026-02-05 20:58:00,363 - inspoflow_v1.validator - INFO - 验证通过，无警告
+2026-02-05 20:58:00,363 - inspoflow_v1.core - INFO - 处理完成: 13 分镜, 9 角色, 8 场景, 5 物品
+2026-02-05 20:58:00,364 - inspoflow_v1.api.routes - INFO - AI分析完成
+2026-02-05 20:58:19,833 - inspoflow_v1.agents.shot_agent - INFO - ShotAgent: 提取完成 - 17 个分镜
+2026-02-05 20:58:19,834 - inspoflow_v1.core - INFO - 并行执行完成: 17 分镜, 23 实体详情
+2026-02-05 20:58:19,834 - inspoflow_v1.core - INFO - === Phase 3: 聚合 ===
+2026-02-05 20:58:19,834 - inspoflow_v1.aggregator - INFO - Aggregator: 开始聚合
+2026-02-05 20:58:19,834 - inspoflow_v1.aggregator - INFO - Aggregator: 聚合完成 - 9 角色, 8 场景, 6 物品, 17 分镜
+2026-02-05 20:58:19,834 - inspoflow_v1.core - INFO - === Phase 4: Prompt 生成 ===
+2026-02-05 20:58:19,834 - inspoflow_v1.prompt_generator - INFO - 批量生成角色 prompt: 9 个
+2026-02-05 20:58:24,022 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"

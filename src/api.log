@@ -1,0 +1,2 @@
+nohup: ignoring input
+nohup: failed to run command '/root/miniconda3/envs/video_creativity_env/bin/python': Permission denied

@@ -1,0 +1,345 @@
+{
+  "genre": "anime",
+  "generated_at": "2026-01-29T17:00:02.916653",
+  "negative_prompt": "realistic, 3d, photo, blurry, low quality, watermark, signature, text",
+  "entities": {
+    "CHAR_001": {
+      "id": "CHAR_001",
+      "name": "郑乾",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, modern Chinese male cemetery security guard, weary and exhausted expression, thin face from hard labor, wearing a simple blue security uniform with a cap, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, struggling working-class young man, tall but slightly hunched, tired eyes, wearing a weathered dark grey security guard jacket and trousers, heavy boots, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, adult male security guard, rough hands from physical labor, disheveled hair under a peak cap, wearing a standard 1990s style security uniform, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, poor young man working as a cemetery guard, gaunt features, cynical expression, wearing a faded navy blue security uniform with a simple badge, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "cemetery security guard Zheng Qian, weary thin face, blue security uniform"
+    },
+    "CHAR_002": {
+      "id": "CHAR_002",
+      "name": "李景隆",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, young nobleman Li Jinglong, very handsome and youthful face, eyes reflecting a modern soul, wearing white mourning robes made of linen with a hemp rope tied around the waist, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, 20-year-old Duke heir Li Jinglong, elegant features, determined gaze, dressed in traditional Ming dynasty white funeral attire, coarse white fabric, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, handsome Ming dynasty youth, youthful face with mature temperament, white silk inner robe with white mourning overgarment, hemp belt, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, noble young man Li Jinglong, striking face, short hair under a white headpiece, white mourning clothes, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "noble youth Li Jinglong, handsome youthful face, white mourning robes with hemp rope"
+    },
+    "CHAR_003": {
+      "id": "CHAR_003",
+      "name": "朱元璋",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, elderly Emperor Zhu Yuanzhang in his late years, majestic but kind towards family, wearing a bright yellow dragon robe with intricate embroidery and a crown, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, old Ming Emperor Hongwu, wise and weathered face, white beard, wearing formal imperial yellow robes and a beaded crown, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, powerful elderly monarch, deep set eyes, wearing heavy silk dragon robes with five-clawed dragons, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, grandfatherly emperor figure, dignified posture, wearing yellow silk robe and black cap, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Emperor Zhu Yuanzhang, elderly majestic face, yellow dragon robe"
+    },
+    "CHAR_004": {
+      "id": "CHAR_004",
+      "name": "李文忠",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, deceased Duke Li Wenzhong, dignified and stern face even in death, wearing grand burial robes of a Ming Duke, ornate silk and patterns, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, late General Li Wenzhong, noble facial features, wearing a high-ranking official's shroud with gold embroidery, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, spirit of a Ming Duke, middle-aged warrior appearance, wearing luxurious court burial attire, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, deceased Prince of Qiyang, refined features, wearing royal burial shroud and a duke's headpiece, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Duke Li Wenzhong, dignified middle-aged face, grand burial robes"
+    },
+    "CHAR_005": {
+      "id": "CHAR_005",
+      "name": "李贞",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, late Prince Li Zhen, elderly noble appearance, wearing royal Ming prince robes with dragon patterns, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Prince of Longxi, grandfatherly figure, wearing a royal coronet and purple prince robes, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, deceased patriarch Li Zhen, kindly face, wearing formal Ming royal attire, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, late noble Li Zhen, wearing burial prince garments, ornate belt and high-collar robe, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Prince Li Zhen, elderly noble, Ming royal prince robes"
+    },
+    "CHAR_006": {
+      "id": "CHAR_006",
+      "name": "曹国长公主",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, late Princess Consort of Caoguo, elegant elderly woman, wearing ornate Ming princess headwear (fengguan) and embroidered silk robes, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Grand Princess of the Ming Dynasty, noble and graceful, wearing high-rank lady's robes with phoenix motifs, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, deceased noblewoman, grandmotherly face, wearing luxurious red and gold silk attire, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Emperor's sister, wearing courtly mourning attire or royal lady's dress, elaborate hairpins, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Grand Princess of Caoguo, elegant elderly lady, Ming royal lady's robes"
+    },
+    "CHAR_007": {
+      "id": "CHAR_007",
+      "name": "朱允炆",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, young Prince Zhu Yunwen, gentle and scholarly face, younger than his cousin, wearing a yellow prince robe with a black scholar cap, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, teenage Zhu Yunwen, delicate features, refined air, wearing bright yellow royal silk garments, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, the future Jianwen Emperor as a youth, quiet and studious appearance, wearing Ming imperial family robes, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, royal grandson Zhu Yunwen, soft facial lines, wearing princely robes with subtle gold thread, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Prince Zhu Yunwen, gentle scholarly face, yellow prince robe"
+    },
+    "CHAR_008": {
+      "id": "CHAR_008",
+      "name": "朱棣",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, Prince of Yan Zhu Di, tall and powerful build, sharp and commanding gaze, wearing black and gold heavy armor with a red cape, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, General Prince Zhu Di, warrior temperament, wearing a dark blue robe with a princely belt and sword at waist, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, ambitious Ming Prince Zhu Di, bearded and majestic, wearing high-ranking military officer's armor, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Prince of Yan, regal and intimidating, wearing a dark dragon-patterned robe for a Ming Prince, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Prince Zhu Di, sharp commanding gaze, black and gold armor"
+    },
+    "CHAR_009": {
+      "id": "CHAR_009",
+      "name": "李老歪",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, veteran guard Li Laowai, middle-aged battle-scarred face, bloodshot eyes from crying, wearing practical Ming elite guard armor, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, loyal guard captain, weathered skin, puffy red eyes, wearing a dark grey martial uniform with leather chest piece, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, grieving old soldier Li Laowai, sturdy build, red-rimmed eyes, wearing a Li family house guard uniform, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, elite guard commander, tough facial features, sorrowful expression, wearing brigandine armor of the Ming dynasty, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "veteran guard Li Laowai, battle-hardened face, red bloodshot eyes, elite armor"
+    },
+    "CHAR_010": {
+      "id": "CHAR_010",
+      "name": "常茂",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, Duke Chang Mao, massive and hulking build, taller than others, thick beard and whiskers, wearing heavy iron armor, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, burly noble Chang Mao, 20s but looks older with full beard, broad shoulders, wearing a commander's plate armor, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, muscular young Duke, fierce expression, wearing Ming dynasty military armor with a high helmet, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, giant warrior Chang Mao, rugged bearded face, wearing a dark metal armor and a red belt, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Duke Chang Mao, massive hulking build, thick beard, heavy armor"
+    },
+    "CHAR_011": {
+      "id": "CHAR_011",
+      "name": "常遇春",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, late General Chang Yuchun, legendary warrior appearance, fierce and heroic face, wearing magnificent golden armor of a Ming Prince, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Prince of Kaiping, tall and intimidating phantom figure, wearing a royal war armor with dragon shoulder guards, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, deceased great general Chang Yuchun, middle-aged warrior king, wearing ceremonial prince's armor, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, legendary Ming general spirit, wearing heavy ornate armor and a majestic cape, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "General Chang Yuchun, heroic warrior face, golden royal armor"
+    },
+    "CHAR_012": {
+      "id": "CHAR_012",
+      "name": "郭老侯爷",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, old Marquess Guo, very elderly and frail but distinguished, wearing a formal Ming marquess's court robe and high hat, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, senior noble Elder Guo, wrinkled face with white wispy beard, wearing a dark green marquess robe with a jade belt, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, aging Ming marquess, wearing silk robes of a high official, holding a staff, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Elder Marquis figure, shocked or nervous expression, wearing a traditional Ming noble's formal hat and gown, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "Old Marquess Guo, elderly wrinkled face, marquess court robe"
+    },
+    "CHAR_013": {
+      "id": "CHAR_013",
+      "name": "曹泰",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, young noble Cao Tai, long square face, very light and thin eyebrows, 20s, wearing a high-quality Ming nobleman's silk casual robe, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Marquess of Xuanning Cao Tai, distinctive square face, faint eyebrows, wearing a light blue Ming scholar-style robe, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, youthful noble Cao Tai, square jawline, pale features, wearing an embroidered silk robe for a marquess, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Ming noble heir, unique face with sparse eyebrows, wearing a dark silk robe with a jade pendant, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "noble Cao Tai, square face, light eyebrows, silk casual robe"
+    },
+    "CHAR_014": {
+      "id": "CHAR_014",
+      "name": "蓝玉",
+      "type": "character",
+      "asset_prompts": [
+        "character design sheet, reference sheet, white background, General Lan Yu, middle-aged and fierce, confident and arrogant stride, wearing magnificent general's armor with a purple silk sash, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, Marquess of Yongchang Lan Yu, sharp eyes, powerful presence, wearing a luxurious embroidered brocade robe over light armor, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, famous general Lan Yu, charismatic but wild look, wearing high-rank Ming military uniform, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "character design sheet, reference sheet, white background, middle-aged warrior Lan Yu, walking with long steps, wearing a heavy silk surcoat over bright metal armor, full body three views: front view, side view, back view, standing pose with arms slightly away from body, neutral expression, face close-up in corner, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": "General Lan Yu, fierce middle-aged face, magnificent general's armor"
+    },
+    "SCENE_001": {
+      "id": "SCENE_001",
+      "name": "南京钟山岐阳王李文忠墓园",
+      "type": "scene",
+      "asset_prompts": [
+        "environment concept art, royal mausoleum park in modern Nanjing Zhongshan, ancient stone statues of officials and animals lining a sacred path, lush greenery under a dim overcast sky, a small modern security guard post in the distance, wide establishing shot, somber and lonely atmosphere, cold misty light, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, the Ming Dynasty Tomb of Li Wenzhong in modern day, majestic stone gate and weathered tombstone, surrounded by ancient pines, a modest security office nearby, wide establishing shot, quiet and secluded, dim natural lighting, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, a solemn royal cemetery at the foot of Zhongshan Mountain, traditional stone sculptures (Shendao) standing in silence, a small contemporary guard booth at the entrance, wide establishing shot, eerie and silent, cool blue tone, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, Nanjing Zhongshan royal burial ground, historic stone carvings of warriors and horses, autumn leaves on the ground, a small modern guard house, wide establishing shot, desolate and quiet, hazy morning light, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": ""
+    },
+    "SCENE_002": {
+      "id": "SCENE_002",
+      "name": "曹国公府",
+      "type": "scene",
+      "asset_prompts": [
+        "environment concept art, Grand Duke of Cao's Mansion in Ming Dynasty, traditional Chinese palatial architecture during a funeral, long winding corridors and multiple courtyards, white funeral banners fluttering under eaves, wide establishing shot, desolate and mournful atmosphere, pale flat light, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, a massive noble estate in mourning, long covered walkways with white silk lanterns, rows of white banners hanging from grey tiled roofs, wide establishing shot, cold and depressing, greyish dim lighting, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, interior courtyards of the Duke's residence, intricate wooden corridors stretching into shadows, white funeral decorations everywhere, wide establishing shot, heavy and sorrowful, flickering lantern light, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, the grand gate and corridors of Cao Guo Gong Mansion, white mourning drapes covering the magnificent structures, empty courtyard with fallen leaves, wide establishing shot, quiet grief, overcast cold lighting, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": ""
+    },
+    "SCENE_003": {
+      "id": "SCENE_003",
+      "name": "崇礼堂",
+      "type": "scene",
+      "asset_prompts": [
+        "environment concept art, Chongli Hall interior, a scholar's bedroom in Ming Dynasty, polished bronze mirror on a dark wood table, intricate wooden doors and lattice windows, tree shadows swaying on the paper windows, wide establishing shot, quiet and ritualistic atmosphere, soft morning sunlight, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, a traditional noble's private study and bedroom, an ancient bronze mirror reflecting the room, dark mahogany furniture, shadows of branches outside the window, wide establishing shot, serene and contemplative, natural indoor lighting, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, Li Jinglong's living quarters, minimalist but high-end Ming style interior, a large bronze mirror as the focal point, heavy wooden doors half-open, wide establishing shot, peaceful rebirth vibe, dappled light and shadows, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, interior of Chongli Hall, elegant Ming dynasty architecture, ornate wooden window frames with garden view, a gleaming bronze mirror on a stand, wide establishing shot, solemn and quiet, soft diffused light, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": ""
+    },
+    "SCENE_004": {
+      "id": "SCENE_004",
+      "name": "灵堂",
+      "type": "scene",
+      "asset_prompts": [
+        "environment concept art, a grand funeral hall (Ling Tang), a massive black lacquered coffin at the center, surrounded by tall white banners and burning incense, white spirit tablets on an altar, wide establishing shot, solemn and tragic, warm candlelight against cold shadows, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, Ming Dynasty mourning hall, huge central coffin decorated with white silk, hundreds of white lanterns and fluttering funeral scrolls, wide establishing shot, sorrowful and chaotic energy, flickering firelight, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, the inner sanctum of the Duke's funeral, a giant wooden casket on a raised platform, white mourning cloths hanging from the ceiling, ritual offerings on tables, wide establishing shot, respectful and grieving, dim and atmospheric lighting, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, main hall prepared for a high-ranking official's death, enormous coffin flanked by white spirit banners and candles, grand Ming architecture, wide establishing shot, heavy and mournful, high contrast light and shadow, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": ""
+    },
+    "SCENE_005": {
+      "id": "SCENE_005",
+      "name": "南京城",
+      "type": "scene",
+      "asset_prompts": [
+        "environment concept art, Nanjing City during the Ming Dynasty, massive grey stone city walls and a grand fortified gate, bustling streets with traditional wooden shops, noble mansions with red walls, wide establishing shot, majestic and powerful, bright midday sun, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, panoramic view of ancient Nanjing, towering city gates and watchtowers, dense Ming dynasty urban layout with tiled roofs, wide establishing shot, prosperous imperial capital, golden hour lighting, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, the capital city of the Ming Empire, wide stone-paved main road leading to the palace, grand gates and archways, luxurious mansions of the elite, wide establishing shot, vibrant and historical, clear sky, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "environment concept art, Nanjing's fortified gate and high walls, the intersection of military power and civilian commerce, majestic medieval city layout, wide establishing shot, epic and grand, dramatic clouds and sunlight, no characters, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": ""
+    },
+    "PROP_001": {
+      "id": "PROP_001",
+      "name": "铜镜",
+      "type": "prop",
+      "asset_prompts": [
+        "prop design sheet, multiple views, white background, bronze mirror, circular ancient Chinese metal mirror, polished bronze surface with slight matte texture, ornate traditional patterns on the back, ancient Ming dynasty style, main view showing the reflective surface, detail close-up of the rim carvings, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "prop design sheet, multiple views, white background, antique bronze mirror, round metallic frame with greenish-bronze patina, smooth reflective surface capable of showing facial details, traditional Ming ritual aesthetic, front view and side view showing thickness, detail close-up of weathered texture, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "prop design sheet, multiple views, white background, ritual bronze mirror from Chongli Hall, heavy circular metal mirror, subtle frosted metal texture, reflecting a clear image, classical oriental patterns, main view and tilted view, detail close-up of the handle and edge, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "prop design sheet, multiple views, white background, ancient Chinese vanity mirror, solid cast bronze material, simple yet elegant circular design, slightly aged metallic luster, main view and back view with decorative motifs, detail close-up of the polished surface, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": ""
+    },
+    "PROP_002": {
+      "id": "PROP_002",
+      "name": "棺椁",
+      "type": "prop",
+      "asset_prompts": [
+        "prop design sheet, multiple views, white background, grand wooden coffin of Li Wenzhong, heavy dark wood texture, rectangular layered structure, dignified Ming dynasty funeral style, main view from front-right angle, detail close-up of the wood grain and golden carvings, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "prop design sheet, multiple views, white background, Ming Dynasty official sarcophagus, thick solid mahogany casing, central piece of a mourning hall, solemn and massive, front view and top view, detail close-up of the ritualistic decorations, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "prop design sheet, multiple views, white background, ancient Chinese burial casket, dark lacquered wood with heavy presence, funeral ribbons and white silk drapes nearby, main view and side view, detail close-up of the reinforced corners, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed",
+        "prop design sheet, multiple views, white background, Duke of Cao's coffin, premium dark wood material, ornate imperial-grade craftsmanship, large scale suitable for a founding hero, front view and perspective view, detail close-up of the intricate bas-relief on the side, product photography style, anime style, cel shading, clean lines, vibrant colors, masterpiece, best quality, highly detailed"
+      ],
+      "identity_prompt": ""
+    }
+  },
+  "shots": {
+    "SHOT_001": {
+      "id": "SHOT_001",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Close-up] an ancient bronze mirror reflecting the handsome youthful face of Li Jinglong, but his expression is filled with confusion and historical weariness, indoor bedroom setting, soft morning light.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong in white mourning robes with hemp rope, standing still and staring intensely at the mirror, his reflection now showing a hollow, shocked gaze, room details visible in the background.",
+      "video_prompt": "stares blankly into the mirror with a subtle tremor in his pupils, camera slowly pulls back from close-up to medium shot.",
+      "duration": 4.0
+    },
+    "SHOT_002": {
+      "id": "SHOT_002",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Montage] cemetery security guard Zheng Qian with a weary thin face in a blue security uniform, sweating profusely at a construction site under a harsh sun.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Montage] Zheng Qian in blue security uniform holding a flashlight, patrolling the dark Ming Dynasty tomb of Li Wenzhong in the pouring rain, cold moonlight.",
+      "video_prompt": "rapid cuts between laboring, delivering food, and patrolling in the rain, handheld camera with slight shake to emphasize struggle.",
+      "duration": 5.0
+    },
+    "SHOT_003": {
+      "id": "SHOT_003",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong sitting on the edge of a bed in a sophisticated Ming-style room, looking at his hands in disbelief, shadows of trees flickering on the paper windows.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong turns his head slowly toward the door leading to the mourning hall, his eyes becoming complex and somber.",
+      "video_prompt": "slowly scans the room then shifts gaze toward the window, camera slowly pushes in on his face.",
+      "duration": 5.0
+    },
+    "SHOT_004": {
+      "id": "SHOT_004",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Close-up] Li Jinglong touches his youthful cheek with one hand, eyes wide with a sense of surreal discovery.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Close-up] Li Jinglong smirks with a playful yet deep cold smile, looking out at the swaying tree shadows.",
+      "video_prompt": "slowly strokes cheek, mouth curves into a smirk while eyes sharpen, static shot with subtle facial muscle movement.",
+      "duration": 4.0
+    },
+    "SHOT_005": {
+      "id": "SHOT_005",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Close-up] Li Jinglong leans close to the bronze mirror, staring directly into his own eyes, expression neutral.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Close-up] Li Jinglong looks down and firmly tidies the collar of his white mourning robes, his expression turning resolutely determined.",
+      "video_prompt": "leans in, then lowers head to straighten clothes with a firm grip, camera tilts down following the hand movement.",
+      "duration": 6.0
+    },
+    "SHOT_006": {
+      "id": "SHOT_006",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong is about to leave the mirror, body angled away, face looking back over his shoulder at his reflection.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong gives a gentle, farewell smile to the mirror and turns his body fully toward the door.",
+      "video_prompt": "pauses and looks back, lips curve into a soft smile before turning away, camera pans slightly following his turn.",
+      "duration": 3.0
+    },
+    "SHOT_007": {
+      "id": "SHOT_007",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Wide shot] white funeral banners fluttering in the cold wind outside the hall, veteran guard Li Laowai standing by the door with a worried face.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Wide shot] the door opens and Li Jinglong steps out into the courtyard, looking calm and indifferent, banners still swaying.",
+      "video_prompt": "banners sway gently in breeze, door opens as subject walks out steadily, camera pans left smoothly.",
+      "duration": 4.0
+    },
+    "SHOT_008": {
+      "id": "SHOT_008",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Laowai reaches out and grabs Li Jinglong's hands, his red bloodshot eyes tearing up in grief.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong grips Li Laowai's hands back firmly, his face showing unshakable resolve and comfort.",
+      "video_prompt": "lips move as speaking with visible emotion, hand grip tightens noticeably, camera slowly pushes in on the joined hands.",
+      "duration": 7.0
+    },
+    "SHOT_009": {
+      "id": "SHOT_009",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Wide shot] Li Jinglong walking through a corridor with Li Laowai, flickering lanterns overhead, approaching a group of nobles in the distance.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Wide shot] Li Jinglong reaches the group, Chang Mao and Cao Tai turning toward him with concerned expressions.",
+      "video_prompt": "walks forward through the corridor, robes swaying, tracking shot following the subject toward the group.",
+      "duration": 4.0
+    },
+    "SHOT_010": {
+      "id": "SHOT_010",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Close-up] the hulking Chang Mao grabs Li Jinglong’s shoulders, speaking urgently with a thick beard trembling.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Close-up] Cao Tai leans in from the side, nodding and adding words of caution, Li Jinglong listening intently.",
+      "video_prompt": "shoulders shake slightly while speaking, eyes shift between the two friends, camera orbits around the three characters.",
+      "duration": 8.0
+    },
+    "SHOT_011": {
+      "id": "SHOT_011",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong cups his fists in a traditional salute (Baoyu) to the group, looking sincere.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong and the others suddenly freeze and turn their heads toward the sound of approaching footsteps.",
+      "video_prompt": "lowers hands from salute then snaps head to the side, expression shifts to alertness, static shot.",
+      "duration": 6.0
+    },
+    "SHOT_012": {
+      "id": "SHOT_012",
+      "first_frame": "anime style, cel shading, clean lines, masterpiece, [Wide shot] General Lan Yu in magnificent armor, striding into the courtyard followed by several tough warriors, an aura of power around him.",
+      "last_frame": "anime style, cel shading, clean lines, masterpiece, [Medium shot] Li Jinglong’s eyes lock onto Lan Yu, a look of recognition and intensity on his face as the general stops.",
+      "video_prompt": "Lan Yu walks forward rapidly with cape fluttering, camera tracks his movement then shifts focus to Li Jinglong’s reaction.",
+      "duration": 4.0
+    }
+  }
+}

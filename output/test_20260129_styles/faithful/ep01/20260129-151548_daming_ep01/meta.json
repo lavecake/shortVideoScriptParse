@@ -1,0 +1,22 @@
+{
+  "project": {
+    "title": "daming_ep01",
+    "source_file": "input/daming_ep01.txt",
+    "run_id": "20260129-151548_daming_ep01",
+    "created_at": "2026-01-29T15:15:48.495521"
+  },
+  "config": {
+    "shot_style": "faithful"
+  },
+  "statistics": {
+    "total_episodes": 1,
+    "total_shots": 12,
+    "total_characters": 15,
+    "total_scenes": 5,
+    "total_props": 3
+  },
+  "validation": {
+    "passed": true,
+    "warnings": []
+  }
+}

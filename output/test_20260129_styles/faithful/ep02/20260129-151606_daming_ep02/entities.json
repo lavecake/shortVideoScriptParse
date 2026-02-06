@@ -1,0 +1,532 @@
+{
+  "episodes": {
+    "1": {
+      "title": "第二集",
+      "entities": {
+        "CHAR_001": {
+          "id": "CHAR_001",
+          "type": "character",
+          "name": "李景隆",
+          "aliases": [
+            "二丫头"
+          ],
+          "brief": "大明曹国公嫡长子，李文忠之子，穿越者灵魂附体",
+          "evidence_excerpts": [
+            "你年岁太小，才十六岁",
+            "那张十分俊朗，却又格外陌生的脸",
+            "抚摸着自己那张青涩的脸颊",
+            "二丫头今日看来，倒是比以前稳重了许多"
+          ],
+          "identity": "曹国公世子",
+          "gender": "男",
+          "age": "十六岁",
+          "appearance": "面容十分俊朗，青涩",
+          "attire": "（推断）丧期素服，因正为父守灵",
+          "demeanor": "原本被认为不够稳重，但在处理丧事和面对皇帝时表现得十分得体、稳重且懂得察言观色"
+        },
+        "CHAR_002": {
+          "id": "CHAR_002",
+          "type": "character",
+          "name": "朱元璋",
+          "aliases": [
+            "皇上",
+            "皇爷",
+            "父皇",
+            "老爷子",
+            "洪武皇帝",
+            "洪武爷"
+          ],
+          "brief": "大明开国皇帝，李文忠的亲舅舅",
+          "evidence_excerpts": [
+            "身材高大方面阔额，须发茂密，身着灰色布衣脚穿布鞋的朱元璋",
+            "脚步极快，近乎于小跑一般",
+            "朱元璋虚弱的说道"
+          ],
+          "identity": "大明皇帝",
+          "gender": "男",
+          "age": "老年",
+          "appearance": "身材高大，方面阔额，须发茂密",
+          "attire": "身着灰色布衣，脚穿布鞋",
+          "demeanor": "威严、脾气暴躁，但对至亲外甥极度悲痛，流露出真性情"
+        },
+        "CHAR_003": {
+          "id": "CHAR_003",
+          "type": "character",
+          "name": "朱标",
+          "aliases": [
+            "东宫太子",
+            "太子爷",
+            "太子殿下",
+            "标儿"
+          ],
+          "brief": "大明东宫太子，朱元璋长子",
+          "evidence_excerpts": [
+            "身材微胖，面容和他有几分相似，却带着浓浓书卷气",
+            "朱标在旁开口，‘您的身子也不好，太医说了，不能大喜大悲！’"
+          ],
+          "identity": "皇太子",
+          "gender": "男",
+          "age": "成年",
+          "appearance": "身材微胖，面容和朱元璋有几分相似",
+          "attire": "（推断）皇太子服饰，因正值丧礼吊唁可能为素服",
+          "demeanor": "带着浓浓的书卷气，稳重温厚，擅长出口成章并调解氛围"
+        },
+        "CHAR_004": {
+          "id": "CHAR_004",
+          "type": "character",
+          "name": "李文忠",
+          "aliases": [
+            "曹国公",
+            "保儿",
+            "岐阳王",
+            "武靖"
+          ],
+          "brief": "大明开国勋贵，朱元璋的外甥，死后追封岐阳王",
+          "evidence_excerpts": [
+            "早就被病痛折磨得形容枯槁面颊削瘦",
+            "即便如今躺在棺椁中，也好似眉头紧皱在忍受痛楚",
+            "表哥性子沉厚，文武双全，每战必胜，又从不居功"
+          ],
+          "identity": "曹国公",
+          "gender": "男",
+          "age": "死时约四十五岁",
+          "appearance": "因病痛折磨，形容枯槁，面颊削瘦，躺在棺椁中依然眉头紧皱",
+          "attire": "（推断）亲王规制的殓服",
+          "demeanor": "性子沉厚，文武双全，为人小心勤慎"
+        },
+        "CHAR_005": {
+          "id": "CHAR_005",
+          "type": "character",
+          "name": "蓝玉",
+          "aliases": [
+            "永昌侯",
+            "蓝侯"
+          ],
+          "brief": "大明军中青壮派领袖，为人跋扈但性格直率",
+          "evidence_excerpts": [
+            "蓝玉大步在前",
+            "蓝玉高大的身影晃动两下",
+            "满脸杀气，‘是不是那些御医不当用？遭娘瘟的一群废物！庸医！该杀！该剐！’"
+          ],
+          "identity": "永昌侯",
+          "gender": "男",
+          "age": "",
+          "appearance": "身影高大",
+          "attire": "（推断）大明侯爵服饰或军中甲胄",
+          "demeanor": "武夫做派，张口就要杀人，说话直来直去，满脸杀气"
+        },
+        "CHAR_006": {
+          "id": "CHAR_006",
+          "type": "character",
+          "name": "王弼",
+          "aliases": [
+            "定远侯"
+          ],
+          "brief": "大明功臣，与李文忠交好",
+          "evidence_excerpts": [
+            "而他的好友王弼，则相对稳重"
+          ],
+          "identity": "定远侯",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "（推断）侯爵服饰",
+          "demeanor": "相对稳重"
+        },
+        "CHAR_007": {
+          "id": "CHAR_007",
+          "type": "character",
+          "name": "张翼",
+          "aliases": [
+            "鹤寿侯"
+          ],
+          "brief": "大明军中青壮派将领",
+          "evidence_excerpts": [
+            "身后是定远侯王弼，鹤寿侯张翼等数人"
+          ],
+          "identity": "鹤寿侯",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "（推断）侯爵服饰",
+          "demeanor": ""
+        },
+        "CHAR_008": {
+          "id": "CHAR_008",
+          "type": "character",
+          "name": "毕氏",
+          "aliases": [
+            "母亲",
+            "夫人"
+          ],
+          "brief": "李文忠之妻，李景隆的母亲",
+          "evidence_excerpts": [
+            "李景隆的母亲毕氏跟两个弟弟...早已经哭成了泪人"
+          ],
+          "identity": "曹国公夫人",
+          "gender": "女",
+          "age": "",
+          "appearance": "",
+          "attire": "（推断）丧期丧服",
+          "demeanor": "极度悲伤，哭成了泪人"
+        },
+        "CHAR_009": {
+          "id": "CHAR_009",
+          "type": "character",
+          "name": "常茂",
+          "aliases": [],
+          "brief": "大明勋贵之后，常遇春之子，李景隆的好友",
+          "evidence_excerpts": [
+            "常茂等人实心眼热心肠，真是拿他当朋友"
+          ],
+          "identity": "勋贵",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "（推断）勋贵子弟服饰",
+          "demeanor": "实心眼热心肠"
+        },
+        "CHAR_010": {
+          "id": "CHAR_010",
+          "type": "character",
+          "name": "李增枝",
+          "aliases": [],
+          "brief": "李文忠之子，李景隆的弟弟",
+          "evidence_excerpts": [
+            "李增枝还有李芳英早已经哭成了泪人"
+          ],
+          "identity": "李家二少爷",
+          "gender": "男",
+          "age": "少年",
+          "appearance": "",
+          "attire": "（推断）丧服",
+          "demeanor": ""
+        },
+        "CHAR_011": {
+          "id": "CHAR_011",
+          "type": "character",
+          "name": "李芳英",
+          "aliases": [],
+          "brief": "李文忠之子，李景隆的弟弟",
+          "evidence_excerpts": [
+            "李增枝还有李芳英早已经哭成了泪人"
+          ],
+          "identity": "李家三少爷",
+          "gender": "男",
+          "age": "少年",
+          "appearance": "",
+          "attire": "（推断）丧服",
+          "demeanor": ""
+        },
+        "CHAR_012": {
+          "id": "CHAR_012",
+          "type": "character",
+          "name": "常遇春",
+          "aliases": [],
+          "brief": "大明开国名将，李文忠和蓝玉的关联人物（已故）",
+          "evidence_excerpts": [
+            "李文忠当初做过常遇春的副手，且在常遇春死后统领所部兵马"
+          ],
+          "identity": "开国名臣",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "",
+          "demeanor": ""
+        },
+        "CHAR_013": {
+          "id": "CHAR_013",
+          "type": "character",
+          "name": "李老歪",
+          "aliases": [],
+          "brief": "曹国公府的老仆或管家类角色",
+          "evidence_excerpts": [
+            "却是李老歪跑到门口，‘夫人，少爷，皇上和太子爷来了！’"
+          ],
+          "identity": "府邸下人",
+          "gender": "男",
+          "age": "老年（推断）",
+          "appearance": "",
+          "attire": "（推断）管事服饰",
+          "demeanor": ""
+        },
+        "CHAR_014": {
+          "id": "CHAR_014",
+          "type": "character",
+          "name": "汤和",
+          "aliases": [
+            "信国公"
+          ],
+          "brief": "大明开国勋贵，朱元璋的老兄弟",
+          "evidence_excerpts": [
+            "信国公汤和，江夏侯周德兴等"
+          ],
+          "identity": "信国公",
+          "gender": "男",
+          "age": "老年",
+          "appearance": "",
+          "attire": "（推断）公爵服饰",
+          "demeanor": ""
+        },
+        "CHAR_015": {
+          "id": "CHAR_015",
+          "type": "character",
+          "name": "周德兴",
+          "aliases": [
+            "江夏侯"
+          ],
+          "brief": "大明功臣勋贵",
+          "evidence_excerpts": [
+            "江夏侯周德兴，武定侯，景川侯..."
+          ],
+          "identity": "江夏侯",
+          "gender": "男",
+          "age": "",
+          "appearance": "",
+          "attire": "（推断）侯爵服饰",
+          "demeanor": ""
+        },
+        "CHAR_016": {
+          "id": "CHAR_016",
+          "type": "character",
+          "name": "华中",
+          "aliases": [
+            "淮安侯"
+          ],
+          "brief": "负责李文忠诊治工作的勋贵官员，因失职受累",
+          "evidence_excerpts": [
+            "负责给曹国公李文忠诊治的淮安侯华中",
+            "华中面如土色，磕头如捣蒜"
+          ],
+          "identity": "淮安侯",
+          "gender": "男",
+          "age": "",
+          "appearance": "面如土色",
+          "attire": "（推断）侯爵服饰",
+          "demeanor": "惊恐万状，磕头如捣蒜"
+        },
+        "CHAR_017": {
+          "id": "CHAR_017",
+          "type": "character",
+          "name": "朴国昌",
+          "aliases": [
+            "奴婢"
+          ],
+          "brief": "朱元璋身边的贴身太监",
+          "evidence_excerpts": [
+            "身后还跟着一名干瘦的老太监",
+            "一直默不作声佝偻着腰的老太监上前"
+          ],
+          "identity": "大太监",
+          "gender": "男（宦官）",
+          "age": "老年",
+          "appearance": "干瘦，佝偻着腰",
+          "attire": "（推断）内监服饰",
+          "demeanor": "默不作声，顺从且利索"
+        },
+        "CHAR_018": {
+          "id": "CHAR_018",
+          "type": "character",
+          "name": "马皇后",
+          "aliases": [],
+          "brief": "朱元璋的皇后，曾养育李文忠（原文中被提及）",
+          "evidence_excerpts": [
+            "李文忠自小就被他和马皇后养在膝下，视若己出"
+          ],
+          "identity": "皇后",
+          "gender": "女",
+          "age": "",
+          "appearance": "",
+          "attire": "",
+          "demeanor": ""
+        },
+        "SCENE_001": {
+          "id": "SCENE_001",
+          "type": "scene",
+          "name": "曹国公府",
+          "aliases": [
+            "李家"
+          ],
+          "brief": "大明曹国公李文忠的宅邸",
+          "evidence_excerpts": [
+            "别看你曹国公府是高门大户",
+            "曹国公中门大开",
+            "廊檐下挂着的白幡"
+          ],
+          "setting": "高门大户，中门大开，设有长长的走廊和前院",
+          "atmosphere": "哀戚庄严，充满丧葬气氛",
+          "key_elements": [
+            "廊檐",
+            "白幡",
+            "高门",
+            "灵堂入口"
+          ]
+        },
+        "SCENE_002": {
+          "id": "SCENE_002",
+          "type": "scene",
+          "name": "灵堂",
+          "aliases": [],
+          "brief": "李文忠停灵供人吊唁的场所",
+          "evidence_excerpts": [
+            "灵堂前，李景隆的母亲毕氏...哭成了泪人",
+            "蓝玉率先大步迈入灵堂",
+            "看到廊檐下挂着的白幡"
+          ],
+          "setting": "内设有棺椁，门边挂有白幡",
+          "atmosphere": "肃杀、悲凉、压抑",
+          "key_elements": [
+            "棺椁",
+            "白幡",
+            "铺着软垫的椅子"
+          ]
+        },
+        "SCENE_003": {
+          "id": "SCENE_003",
+          "type": "scene",
+          "name": "东宫",
+          "aliases": [],
+          "brief": "皇太子朱标的居所和办公场所",
+          "evidence_excerpts": [
+            "去东宫，到太子身边当差去"
+          ],
+          "setting": "皇家禁地，太子办公之处",
+          "atmosphere": "（推断）肃穆繁忙",
+          "key_elements": [
+            "办公设施"
+          ]
+        },
+        "SCENE_004": {
+          "id": "SCENE_004",
+          "type": "scene",
+          "name": "太庙",
+          "aliases": [],
+          "brief": "明朝皇帝祭祀祖先的场所",
+          "evidence_excerpts": [
+            "儿臣以为以表哥之功，当配享太庙"
+          ],
+          "setting": "（推断）宏伟的皇家祭祀建筑",
+          "atmosphere": "庄严肃穆",
+          "key_elements": [
+            "灵位"
+          ]
+        },
+        "SCENE_005": {
+          "id": "SCENE_005",
+          "type": "scene",
+          "name": "功臣庙",
+          "aliases": [],
+          "brief": "供奉明朝开国功臣肖像及灵位的庙宇",
+          "evidence_excerpts": [
+            "肖像也供奉于大明功臣庙中"
+          ],
+          "setting": "供有功臣肖像",
+          "atmosphere": "受万世香火，圣洁庄严",
+          "key_elements": [
+            "肖像",
+            "香火"
+          ]
+        },
+        "SCENE_006": {
+          "id": "SCENE_006",
+          "type": "scene",
+          "name": "钟山",
+          "aliases": [],
+          "brief": "南京的名山，明朝皇陵所在地",
+          "evidence_excerpts": [
+            "把你表哥赐葬钟山，就挨着咱的孝陵"
+          ],
+          "setting": "风景名山，风水极佳",
+          "atmosphere": "（推断）幽静肃穆",
+          "key_elements": [
+            "陵墓群"
+          ]
+        },
+        "SCENE_007": {
+          "id": "SCENE_007",
+          "type": "scene",
+          "name": "孝陵",
+          "aliases": [],
+          "brief": "朱元璋预建的陵寝（明孝陵）",
+          "evidence_excerpts": [
+            "就挨着咱的孝陵"
+          ],
+          "setting": "雄伟的帝王陵园",
+          "atmosphere": "（推断）庄重永久",
+          "key_elements": [
+            "地宫",
+            "陵寝建筑"
+          ]
+        },
+        "PROP_001": {
+          "id": "PROP_001",
+          "type": "prop",
+          "name": "棺椁",
+          "aliases": [],
+          "brief": "盛放李文忠遗体的灵柩",
+          "evidence_excerpts": [
+            "看着李文忠的棺椁",
+            "站在棺椁边上不约而同的长叹一声",
+            "下葬的规格，就按亲王的办"
+          ],
+          "description": "亲王下葬规格的木制大棺，体积硕大",
+          "function": "安葬死者，供人瞻仰遗容"
+        }
+      },
+      "glossary_index": {
+        "李景隆": "CHAR_001",
+        "二丫头": "CHAR_001",
+        "朱元璋": "CHAR_002",
+        "皇上": "CHAR_002",
+        "皇爷": "CHAR_002",
+        "父皇": "CHAR_002",
+        "老爷子": "CHAR_002",
+        "洪武皇帝": "CHAR_002",
+        "洪武爷": "CHAR_002",
+        "朱标": "CHAR_003",
+        "东宫太子": "CHAR_003",
+        "太子爷": "CHAR_003",
+        "太子殿下": "CHAR_003",
+        "标儿": "CHAR_003",
+        "李文忠": "CHAR_004",
+        "曹国公": "CHAR_004",
+        "保儿": "CHAR_004",
+        "岐阳王": "CHAR_004",
+        "武靖": "CHAR_004",
+        "蓝玉": "CHAR_005",
+        "永昌侯": "CHAR_005",
+        "蓝侯": "CHAR_005",
+        "王弼": "CHAR_006",
+        "定远侯": "CHAR_006",
+        "张翼": "CHAR_007",
+        "鹤寿侯": "CHAR_007",
+        "毕氏": "CHAR_008",
+        "母亲": "CHAR_008",
+        "夫人": "CHAR_008",
+        "常茂": "CHAR_009",
+        "李增枝": "CHAR_010",
+        "李芳英": "CHAR_011",
+        "常遇春": "CHAR_012",
+        "李老歪": "CHAR_013",
+        "汤和": "CHAR_014",
+        "信国公": "CHAR_014",
+        "周德兴": "CHAR_015",
+        "江夏侯": "CHAR_015",
+        "华中": "CHAR_016",
+        "淮安侯": "CHAR_016",
+        "朴国昌": "CHAR_017",
+        "奴婢": "CHAR_017",
+        "马皇后": "CHAR_018",
+        "曹国公府": "SCENE_001",
+        "李家": "SCENE_001",
+        "灵堂": "SCENE_002",
+        "东宫": "SCENE_003",
+        "太庙": "SCENE_004",
+        "功臣庙": "SCENE_005",
+        "钟山": "SCENE_006",
+        "孝陵": "SCENE_007",
+        "棺椁": "PROP_001"
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+# InspoFlow v3 配置文件
+# 优先级：CLI 参数 > 环境变量 > config.toml > 默认值
+
+[llm]
+# 供应商: "vertex" (推荐) | "openrouter" | "volcengine" | "anyaigc"
+provider = "openrouter"
+
+# Vertex AI Express 配置 (推荐 - 最快 ~152 TPS)
+vertex_base_url = "https://aiplatform.googleapis.com/v1/publishers/google/models"
+vertex_model = "gemini-3-flash-preview"
+vertex_thinking_level = "minimal"  # minimal | low | medium | high
+vertex_api_key = "AQ.Ab8RN6Lm58KvSpbhktFr-2tliU9eCOrEcirVrY3OoiuxwOOHvA"
+
+# OpenRouter 配置 (备用)
+openrouter_base_url = "https://openrouter.ai/api/v1"
+openrouter_model = "google/gemini-3-flash-preview"
+openrouter_api_key = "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"
+
+# 火山引擎配置 (国内可用)
+volcengine_base_url = "https://ark.cn-beijing.volces.com/api/v3"
+volcengine_model = "doubao-seed-1-8-251228"
+
+# AnyAIGC 配置 (代理服务 ~84 TPS)
+anyaigc_base_url = "https://anyaigc.xyz/v1"
+anyaigc_model = "gemini-3-flash-preview"
+anyaigc_api_key = "sk-CQWHSPotBjmneKsuWdObY7VjWjfdIjDiFHQExGHob1onoRti"
+
+# API Keys (可选，推荐在 config.toml 中配置，也可以使用环境变量)
+# vertex_api_key = "your-vertex-key"
+# openrouter_api_key = "your-openrouter-key"
+# volcengine_api_key = "your-ark-key"
+# anyaigc_api_key = "your-anyaigc-key"
+
+timeout_s = 360
+max_attempts = 3
+
+[pipeline]
+# 分镜风格: "faithful" (忠实还原) 或 "creative" (创意发挥)
+shot_style = "faithful"
+
+[output]
+dir = "./output"
+write_split_files = true
+save_partial_results = true
+write_viewer_json = true
+
+[db]
+# DB Worker 会消费 Postgres 的 project_parse_jobs 队列。
+# 优先级：CLI 参数 --database-url > 环境变量 DATABASE_URL > 这里的 database_url
+database_url = "postgres://postgres:postgres@localhost:5432/inspoflow?sslmode=disable"

@@ -1,0 +1,333 @@
+# InspoFlow v1
+
+AI 漫剧/短剧分镜生产工具，将剧本/小说文本自动解析为结构化数据 + AI 绘画 Prompt。
+
+## 功能特性
+
+- **智能实体提取**：自动识别角色、场景、物品，支持别名和身份推理
+- **分镜自动生成**：支持忠实还原 (faithful) 和创意发挥 (creative) 两种风格
+- **AI 绘画 Prompt**：为每个实体生成 4 个变体 + 身份锚点，分镜生成首尾帧 + 视频 Prompt
+- **多 LLM 支持**：Vertex AI (推荐) / OpenRouter / AnyAIGC / 火山引擎
+- **7 种题材风格**：anime、realistic、3d、watercolor、comic、chinese_painting、oil_painting
+
+## 快速开始
+
+### 安装
+
+```bash
+cd inspoflow-v1-demo
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -e .
+```
+
+### 配置 API Key
+
+```bash
+# 推荐：Vertex AI (最快)
+export VERTEX_API_KEY="your-vertex-key"
+
+# 或：OpenRouter
+export OPENROUTER_API_KEY="your-openrouter-key"
+
+# 或：火山引擎 (国内可用)
+export ARK_API_KEY="your-ark-key"
+
+# 或：AnyAIGC (代理服务)
+export ANYAIGC_API_KEY="your-anyaigc-key"
+```
+
+### 运行
+
+```bash
+# 基础用法
+python -m inspoflow_v1 input/daming_ep01.txt
+
+# 完整参数
+python -m inspoflow_v1 input/daming_ep01.txt \
+  --output output/result \
+  --shot-style creative \
+  --genre anime \
+  -v \
+  --verbose-log \
+  --no-viewer-json
+```
+
+## 命令行参数
+
+| 参数 | 说明 | 默认值 |
+|------|------|--------|
+| `input_file` | 输入文本文件路径 (.txt) | 必需 |
+| `--output, -o` | 输出目录 | `./output` |
+| `--shot-style` | 分镜风格: `faithful` / `creative` | `faithful` |
+| `--genre` | 题材风格 | `anime` |
+| `--episode-title` | 集数标题 | 自动从文件第一行提取 |
+| `--verbose, -v` | 详细输出 | - |
+| `--verbose-log` | 输出 LLM 调用报告 | - |
+| `--no-viewer-json` | 禁止生成 viewer.json | - |
+| `--config, -c` | 配置文件路径 | `config.toml` |
+| `--run-id` | 运行 ID | 时间戳 |
+
+## 输出文件
+
+```
+output/<run_id>/
+├── entities.json     # 实体数据（角色/场景/物品）
+├── shots.json        # 分镜数据
+├── meta.json         # 元信息 + 统计
+├── prompts.json      # AI 绘画 Prompt
+├── viewer.json       # 整合版（前端阅读器用，可通过 --no-viewer-json 禁用）
+└── llm_calls_report.txt  # LLM 调用报告（--verbose-log 时生成）
+```
+
+## Pipeline 流程
+
+```
+输入文本
+    │
+    ▼
+┌─────────────────────────────────┐
+│ Phase 1: EntityPreprocessor     │ ← 1 次 LLM
+│   前置实体提取（名词表）          │
+└─────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────┐
+│ Phase 2: 并行执行                │
+│   ├── ShotAgent (分镜)    ← 1 次 LLM
+│   └── EntityAgent (详情)  ← 1 次 LLM
+└─────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────┐
+│ Phase 3: Aggregator             │ ← 无 LLM
+│   实体合并 + ID 分配             │
+└─────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────┐
+│ Phase 4: PromptGenerator        │ ← 4 次 LLM
+│   ├── 角色 Prompt (批量)         │
+│   ├── 场景 Prompt (批量)         │
+│   ├── 物品 Prompt (批量)         │
+│   └── 分镜 Prompt (批量)         │
+└─────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────┐
+│ Phase 5: Validator              │ ← 无 LLM
+│   数据完整性检查                 │
+└─────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────┐
+│ Phase 6: Output                 │
+│   输出 JSON 文件                 │
+└─────────────────────────────────┘
+
+总计: 7 次 LLM 调用
+```
+
+## 数据模型
+
+### 实体类型
+
+| 类型 | ID 前缀 | 字段 |
+|------|---------|------|
+| Character | `CHAR_xxx` | identity, gender, age, appearance, attire, demeanor |
+| Scene | `SCENE_xxx` | setting, atmosphere, key_elements |
+| Prop | `PROP_xxx` | description, function |
+
+### 分镜结构
+
+| 字段 | 说明 |
+|------|------|
+| `scene_heading` | 场景标题 |
+| `visual_description` | 视觉描述 |
+| `dialogue` | 对白 |
+| `entity_refs` | 关联实体 ID |
+| `duration` | 镜头时长 (1-10秒) |
+| `evidence` | 原文依据 |
+
+### Prompt 输出
+
+**实体 Prompt**:
+- `asset_prompts`: 4 个素材 Prompt 变体
+- `identity_prompt`: 身份锚点（用于分镜一致性）
+
+**分镜 Prompt**:
+- `first_frame`: 首帧图片 Prompt
+- `last_frame`: 尾帧图片 Prompt
+- `video_prompt`: 视频生成 Prompt（运动 + 运镜）
+
+## 配置文件
+
+`config.toml`:
+
+```toml
+[llm]
+# 提供商: "vertex" (推荐) | "openrouter" | "volcengine"
+provider = "vertex"
+
+# Vertex AI
+vertex_model = "gemini-3-flash-preview"
+vertex_thinking_level = "minimal"  # minimal | low | medium | high
+
+# OpenRouter
+openrouter_model = "google/gemini-3-flash-preview"
+
+# 火山引擎
+volcengine_model = "doubao-seed-1-8-251228"
+
+timeout_s = 360
+max_attempts = 3
+
+[pipeline]
+shot_style = "faithful"
+
+[output]
+dir = "./output"
+write_viewer_json = true  # 设为 false 可禁用 viewer.json 生成
+```
+
+## LLM 提供商
+
+| 提供商 | 环境变量 | 模型 | 性能 |
+|--------|----------|------|------|
+| **Vertex AI** | `VERTEX_API_KEY` | gemini-3-flash-preview | ~152 TPS |
+| OpenRouter | `OPENROUTER_API_KEY` | google/gemini-3-flash-preview | ~100 TPS |
+| AnyAIGC | `ANYAIGC_API_KEY` | gemini-3-flash-preview | ~84 TPS |
+| 火山引擎 | `ARK_API_KEY` | doubao-seed-1-8 | 国内可用 |
+
+切换提供商：`export LLM_PROVIDER=anyaigc` (或 vertex/openrouter/volcengine)
+
+## 分镜风格
+
+| 风格 | 说明 | 适用场景 |
+|------|------|----------|
+| `faithful` | 忠实还原原文 | 影视改编、完整还原 |
+| `creative` | 创意发挥，添加爽点标注 | 漫剧/短剧制作 |
+
+## 题材风格
+
+| 风格 | 说明 |
+|------|------|
+| `anime` | 动画风格 (默认) |
+| `realistic` | 写实风格 |
+| `3d` | 3D 渲染 |
+| `watercolor` | 水彩风格 |
+| `comic` | 漫画风格 |
+| `chinese_painting` | 国风水墨 |
+| `oil_painting` | 油画风格 |
+
+## 项目结构
+
+```
+inspoflow-v1-demo/
+├── src/inspoflow_v1/           # 核心代码
+│   ├── __init__.py             # 包初始化
+│   ├── __main__.py             # 命令行入口
+│   ├── cli.py                  # 参数解析
+│   ├── config.py               # 配置管理
+│   ├── core.py                 # ★ 核心处理函数（供 CLI 和 API 共用）
+│   ├── pipeline.py             # 主流程（文件 I/O）
+│   ├── models.py               # 数据模型
+│   ├── llm_client.py           # LLM 调用
+│   ├── prompts.py              # Prompt 模板
+│   ├── prompt_generator.py     # Prompt 生成器
+│   ├── aggregator.py           # 实体聚合
+│   ├── validator.py            # 验证器
+│   ├── output.py               # 输出写入
+│   ├── io.py                   # 文件 I/O
+│   ├── json_utils.py           # JSON 工具
+│   ├── genre_presets.py        # 题材预设
+│   ├── agents/                 # Agent 模块
+│   │   ├── preprocessor.py     # 前置实体提取
+│   │   ├── shot_agent.py       # 分镜提取
+│   │   └── entity_agent.py     # 实体详情
+│
+├── scripts/                    # 脚本
+│   └── tps_test.py             # TPS 性能测试
+│
+├── input/                      # 测试输入
+│   ├── daming_ep01.txt
+│   ├── daming_ep02.txt
+│   └── daming_ep03.txt
+│
+├── output/                     # 运行输出
+├── docs/                       # 技术文档
+├── viewer.html                 # 前端阅读器
+├── config.toml                 # 配置文件
+├── pyproject.toml              # 项目配置
+└── README.md                   # 本文档
+```
+
+## 前端阅读器
+
+使用 `viewer.html` 查看输出结果：
+
+1. 用浏览器打开 `viewer.html`
+2. 上传 `viewer.json` 文件（或分别上传各 JSON 文件）
+3. 浏览实体和分镜数据
+
+## 性能参考
+
+使用 Vertex AI + Gemini 3 Flash 测试结果：
+
+| 配置 | 分镜数 | 耗时 | TPS | 成本 |
+|------|--------|------|-----|------|
+| faithful + minimal | 14 | 95s | 152 | $0.009 |
+| creative + minimal | 9 | 91s | 142 | $0.008 |
+| faithful + high | 17 | 156s | 103 | $0.010 |
+
+## 输入文件格式
+
+文本文件第一行如果是 `# 第X集` 格式，会自动提取为集数标题：
+
+```
+# 第一集
+
+第一章 再见，郑乾
+
+他叫郑乾，这是他离开孤儿院时给自己取的名字...
+```
+
+## 依赖
+
+```
+Python >= 3.12
+openai >= 1.0.0
+requests
+json-repair >= 0.30.0
+psycopg[binary] >= 3.2.0
+```
+
+## DB Worker
+
+本仓库现在不再提供 FastAPI/uvicorn Web API 服务。解析任务由主站写入 Postgres 的 `project_parse_jobs` 队列，本工程通过 DB Worker 直接消费并落地数据。
+
+### 运行 worker
+
+```bash
+export DATABASE_URL="postgres://user:pass@host:5432/db?sslmode=disable"
+export VERTEX_API_KEY="..."  # 或 OPENROUTER_API_KEY / ANYAIGC_API_KEY 等
+
+# 轮询消费 queued 任务
+inspoflow-db-worker --config config.toml
+
+# 或只跑一轮后退出（便于调试）
+inspoflow-db-worker --config config.toml --once
+```
+
+也可以把数据库连接串写进 `config.toml`：
+
+```toml
+[db]
+database_url = "postgres://user:pass@host:5432/db?sslmode=disable"
+```
+
+### 任务状态查询
+
+由主站提供：
+- `GET /api/v1/projects/{projectId}/parse-jobs`
+- `GET /api/v1/projects/{projectId}/parse-jobs/{jobId}`
