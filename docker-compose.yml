@@ -20,6 +20,11 @@ services:
       - ${CONFIG_PATH:-./config.toml}:/etc/inspoflow/config.toml:ro
       - ${OUTPUT_DIR:-./output}:/data/inspoflow/output
 
+    # Make host.docker.internal resolvable on engines where it's not built-in (often Linux/remote/Colima).
+    # Safe no-op on Docker Desktop where the name already exists.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
     # 覆盖默认 CMD：不传 --database-url，避免 compose 在宿主机做变量替换导致空值报错；
     # 连接串可放在：
     # - config.toml 的 [db].database_url
@@ -40,6 +45,8 @@ services:
       - ${CONFIG_PATH:-./config.toml}:/etc/inspoflow/config.toml:ro
       - ${INPUT_DIR:-./input}:/data/inspoflow/input:ro
       - ${OUTPUT_DIR:-./output}:/data/inspoflow/output
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     command:
       - /data/inspoflow/input/daming_ep01.txt
       - --config

@@ -6,6 +6,7 @@ __pycache__/
 # Local configs / secrets
 .env
 .env.*
+config.toml
 config.local.toml
 config.prod.toml
 
@@ -13,4 +14,3 @@ config.prod.toml
 output/
 logs/
 *.log
-

@@ -103,12 +103,15 @@ export OUTPUT_DIR="/data/inspoflow/output"        # 宿主机路径（可选）
 export INPUT_DIR="/data/inspoflow/input"          # 宿主机路径（仅 CLI service 用到，可选）
 ```
 
-2) 注入敏感配置（示例：OpenRouter + Postgres）：
+2) 注入敏感配置（示例：OpenRouter + Postgres；如果你把 `DATABASE_URL` 写在 `config.toml` 的 `[db].database_url`，这里就不需要导出 `DATABASE_URL`）：
 
 ```bash
 export OPENROUTER_API_KEY="..."
 export DATABASE_URL="postgresql://user:pass@host:5432/dbname?sslmode=require"
 ```
+
+注意：如果你的 Postgres 跑在“宿主机”而不是容器网络里，`host` 不能写 `localhost`（容器内的 `localhost` 指向容器自己）。
+常见写法是把 `host` 改成 `host.docker.internal`（Docker Desktop 默认支持；本仓库的 `docker-compose.yml` 也额外做了映射以兼容更多环境）。
 
 3) 启动 worker：
 
