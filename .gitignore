@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local configs / secrets
+.env
+.env.*
+config.local.toml
+config.prod.toml
+
+# Outputs / logs
+output/
+logs/
+*.log
+

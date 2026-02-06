@@ -1,0 +1,46 @@
+# InspoFlow 配置文件示例（可提交到 Git）
+# 优先级：CLI 参数 > config.toml > 默认值
+#
+# 建议做法：
+# - 本文件用于示例/模板
+# - 生产环境建议把真实配置放到仓库外（例如 /etc/inspoflow/config.toml）
+
+[llm]
+# 供应商: "vertex" (推荐) | "openrouter" | "volcengine" | "anyaigc"
+provider = "openrouter"
+
+# Vertex AI Express 配置
+vertex_base_url = "https://aiplatform.googleapis.com/v1/publishers/google/models"
+vertex_model = "gemini-3-flash-preview"
+vertex_thinking_level = "minimal"  # minimal | low | medium | high
+vertex_api_key = ""
+
+# OpenRouter 配置
+openrouter_base_url = "https://openrouter.ai/api/v1"
+openrouter_model = "google/gemini-3-flash-preview"
+openrouter_api_key = ""
+
+# 火山引擎配置
+volcengine_base_url = "https://ark.cn-beijing.volces.com/api/v3"
+volcengine_model = "doubao-seed-1-8-251228"
+volcengine_api_key = ""
+
+# AnyAIGC 配置
+anyaigc_base_url = "https://anyaigc.xyz/v1"
+anyaigc_model = "gemini-3-flash-preview"
+anyaigc_api_key = ""
+
+timeout_s = 360
+max_attempts = 3
+
+[pipeline]
+shot_style = "faithful"
+
+[output]
+dir = "./output"
+write_split_files = true
+save_partial_results = true
+write_viewer_json = true
+
+[db]
+database_url = ""

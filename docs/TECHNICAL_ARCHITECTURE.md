@@ -777,33 +777,23 @@ class Config:
     @property
     def api_key(self) -> str:
         """根据 provider 获取对应的 API Key"""
-        provider_env_keys = {
-            "vertex": "VERTEX_API_KEY",
-            "openrouter": "OPENROUTER_API_KEY",
-            "volcengine": "ARK_API_KEY",
-            "anyaigc": "ANYAIGC_API_KEY",
+        # 仅从 config.toml 读取，不依赖环境变量
+        provider_config_keys = {
+            "vertex": self.llm.vertex_api_key,
+            "openrouter": self.llm.openrouter_api_key,
+            "volcengine": self.llm.volcengine_api_key,
+            "anyaigc": self.llm.anyaigc_api_key,
         }
-        env_var = provider_env_keys.get(self.llm.provider, "ARK_API_KEY")
-        return os.environ.get(env_var, "")
+        return provider_config_keys.get(self.llm.provider, "") or ""
 ```
 
 ### 9.2 配置优先级
 
 ```
-环境变量 > config.toml > 默认值
+CLI 参数 > config.toml > 默认值
 ```
 
-**环境变量覆盖**：
-```python
-def _apply_env_overrides(cfg: Config) -> Config:
-    if provider := os.environ.get("LLM_PROVIDER"):
-        cfg.llm.provider = provider
-    if model := os.environ.get("VERTEX_MODEL"):
-        cfg.llm.vertex_model = model
-    if thinking := os.environ.get("VERTEX_THINKING_LEVEL"):
-        cfg.llm.vertex_thinking_level = thinking
-    return cfg
-```
+说明：当前实现不再使用环境变量覆盖（需要切换 provider / key 请直接修改 `config.toml`）。
 
 ### 9.3 config.toml 示例
 
@@ -1020,13 +1010,8 @@ class ProcessResponse(BaseModel):
 ```bash
 cd inspoflow-v1-demo
 source .venv/bin/activate
-export VERTEX_API_KEY="your-key"
-
-# 开发模式
-uvicorn inspoflow_v1.api.app:app --reload --port 8000
-
-# 生产模式
-uvicorn inspoflow_v1.api.app:app --host 0.0.0.0 --port 8000 --workers 4
+# 注：当前仓库已不再提供 FastAPI/uvicorn Web API 服务。
+# 配置请写入 config.toml（如 [llm].provider / *_api_key / [db].database_url），运行 CLI 或 DB Worker。
 ```
 
 **同步处理**：

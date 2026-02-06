@@ -1,6 +1,12 @@
 import os
 import sys
 import json
+from pathlib import Path
+
+try:
+    import tomllib  # Python 3.11+
+except Exception:  # pragma: no cover
+    tomllib = None  # type: ignore
 from openai import OpenAI
 
 
@@ -115,11 +121,33 @@ class InspoFlowPolisher:
 
 # --- 脚本运行示例 ---
 
+def _load_anyaigc_from_config(config_path: Path) -> tuple[str, str, str]:
+    if tomllib is None:
+        raise RuntimeError("tomllib is missing (use Python 3.11+)")
+    if not config_path.exists():
+        raise FileNotFoundError(f"config not found: {config_path}")
+    with open(config_path, "rb") as f:
+        data = tomllib.load(f)
+    llm = data.get("llm", {}) if isinstance(data, dict) else {}
+    base_url = str(llm.get("anyaigc_base_url") or "https://anyaigc.xyz/v1")
+    api_key = str(llm.get("anyaigc_api_key") or "").strip()
+    model = str(llm.get("anyaigc_model") or "gemini-3-flash-preview")
+    return base_url, api_key, model
+
+
 def main():
-    # 配置信息
-    ANYAIGC_BASE_URL = "https://anyaigc.xyz/v1"
-    ANYAIGC_API_KEY = "sk-CQWHSPotBjmneKsuWdObY7VjWjfdIjDiFHQExGHob1onoRti"
-    ANYAIGC_MODEL = "gemini-3-flash-preview"
+    # 配置信息（从 config.toml 读取）
+    config_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("config.toml")
+    try:
+        ANYAIGC_BASE_URL, ANYAIGC_API_KEY, ANYAIGC_MODEL = _load_anyaigc_from_config(config_path)
+    except Exception as e:
+        print(f"错误: 读取配置失败: {e}")
+        print("用法: python openaitest.py [config.toml路径]")
+        return
+
+    if not ANYAIGC_API_KEY:
+        print("错误: 缺少 AnyAIGC API Key，请在 config.toml 的 [llm].anyaigc_api_key 中配置。")
+        return
 
     # 初始化润色器
     polisher = InspoFlowPolisher(ANYAIGC_API_KEY, ANYAIGC_BASE_URL, ANYAIGC_MODEL)

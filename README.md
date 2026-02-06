@@ -21,20 +21,21 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e .
 ```
 
-### 配置 API Key
+### 配置 config.toml（推荐）
+
+本项目默认**只从 `config.toml` 读取** LLM Provider / API Key / DATABASE_URL（不再依赖环境变量）。
 
 ```bash
-# 推荐：Vertex AI (最快)
-export VERTEX_API_KEY="your-vertex-key"
+cp config.example.toml config.toml
+```
 
-# 或：OpenRouter
-export OPENROUTER_API_KEY="your-openrouter-key"
+编辑 `config.toml`（示例：使用 OpenRouter）：
 
-# 或：火山引擎 (国内可用)
-export ARK_API_KEY="your-ark-key"
-
-# 或：AnyAIGC (代理服务)
-export ANYAIGC_API_KEY="your-anyaigc-key"
+```toml
+[llm]
+provider = "openrouter"
+openrouter_api_key = "your-openrouter-key"
+openrouter_model = "google/gemini-3-flash-preview"
 ```
 
 ### 运行
@@ -52,6 +53,68 @@ python -m inspoflow_v1 input/daming_ep01.txt \
   --verbose-log \
   --no-viewer-json
 ```
+
+## 生产环境启动
+
+本项目没有 HTTP API Server（核心是 CLI + DB Worker），生产环境常见两种启动方式：
+
+### 方式 A：一次性 CLI 任务（离线/批处理）
+
+适合：手动运行、Cron、CI、容器 Job。
+
+```bash
+# 建议用可执行脚本（安装后会有 inspoflow 命令）
+inspoflow input/daming_ep01.txt --config /etc/inspoflow/config.toml --output /data/inspoflow/output
+```
+
+确保 `/etc/inspoflow/config.toml` 里配置了 `[llm]` 的 `provider` + `*_api_key`。
+
+### 方式 B：常驻 DB Worker（消费 Postgres 队列）
+
+适合：接入主站数据库，自动消费 `project_parse_jobs` 队列，支持多实例并发（`FOR UPDATE SKIP LOCKED`）。
+
+```bash
+# 常驻运行
+inspoflow-db-worker --config /etc/inspoflow/config.toml --batch-size 5 --poll-interval 2
+
+# 或者：只跑一轮后退出（适合 Cron / 任务调度）
+inspoflow-db-worker --config /etc/inspoflow/config.toml --once
+```
+
+### systemd 示例（推荐）
+
+Unit 文件（示例）：`/etc/systemd/system/inspoflow-db-worker.service`
+
+```ini
+[Unit]
+Description=InspoFlow DB Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/inspoflow
+ExecStart=/opt/inspoflow/.venv/bin/inspoflow-db-worker --config /etc/inspoflow/config.toml --batch-size 5 --poll-interval 2
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+```
+
+启动：
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now inspoflow-db-worker
+sudo journalctl -u inspoflow-db-worker -f
+```
+
+### 安全提醒（重要）
+
+- 不要把真实 `*_API_KEY` 写进仓库并提交；建议使用环境变量或 Secret Manager。
+- 如果你的 `config.toml` 曾经包含真实 Key，并且已经提交到 Git，请尽快**轮换/作废**这些 Key。
 
 ## 命令行参数
 
@@ -166,18 +229,25 @@ output/<run_id>/
 
 ```toml
 [llm]
-# 提供商: "vertex" (推荐) | "openrouter" | "volcengine"
-provider = "vertex"
+# 提供商: "vertex" (推荐) | "openrouter" | "volcengine" | "anyaigc"
+provider = "openrouter"
 
 # Vertex AI
 vertex_model = "gemini-3-flash-preview"
 vertex_thinking_level = "minimal"  # minimal | low | medium | high
+vertex_api_key = ""
 
 # OpenRouter
 openrouter_model = "google/gemini-3-flash-preview"
+openrouter_api_key = ""
 
 # 火山引擎
 volcengine_model = "doubao-seed-1-8-251228"
+volcengine_api_key = ""
+
+# AnyAIGC
+anyaigc_model = "gpt-4o"
+anyaigc_api_key = ""
 
 timeout_s = 360
 max_attempts = 3
@@ -188,18 +258,21 @@ shot_style = "faithful"
 [output]
 dir = "./output"
 write_viewer_json = true  # 设为 false 可禁用 viewer.json 生成
+
+[db]
+database_url = ""
 ```
 
 ## LLM 提供商
 
-| 提供商 | 环境变量 | 模型 | 性能 |
-|--------|----------|------|------|
-| **Vertex AI** | `VERTEX_API_KEY` | gemini-3-flash-preview | ~152 TPS |
-| OpenRouter | `OPENROUTER_API_KEY` | google/gemini-3-flash-preview | ~100 TPS |
-| AnyAIGC | `ANYAIGC_API_KEY` | gemini-3-flash-preview | ~84 TPS |
-| 火山引擎 | `ARK_API_KEY` | doubao-seed-1-8 | 国内可用 |
+| 提供商 | config.toml 字段 | 模型 | 性能 |
+|--------|------------------|------|------|
+| **Vertex AI** | `[llm].vertex_api_key` | gemini-3-flash-preview | ~152 TPS |
+| OpenRouter | `[llm].openrouter_api_key` | google/gemini-3-flash-preview | ~100 TPS |
+| AnyAIGC | `[llm].anyaigc_api_key` | gemini-3-flash-preview | ~84 TPS |
+| 火山引擎 | `[llm].volcengine_api_key` | doubao-seed-1-8 | 国内可用 |
 
-切换提供商：`export LLM_PROVIDER=anyaigc` (或 vertex/openrouter/volcengine)
+切换提供商：修改 `config.toml` 的 `[llm].provider`（如 vertex/openrouter/volcengine/anyaigc）
 
 ## 分镜风格
 
@@ -309,9 +382,6 @@ psycopg[binary] >= 3.2.0
 ### 运行 worker
 
 ```bash
-export DATABASE_URL="postgres://user:pass@host:5432/db?sslmode=disable"
-export VERTEX_API_KEY="..."  # 或 OPENROUTER_API_KEY / ANYAIGC_API_KEY 等
-
 # 轮询消费 queued 任务
 inspoflow-db-worker --config config.toml
 
@@ -319,9 +389,13 @@ inspoflow-db-worker --config config.toml
 inspoflow-db-worker --config config.toml --once
 ```
 
-也可以把数据库连接串写进 `config.toml`：
+把数据库连接串和 LLM Key 写进 `config.toml`（示例）：
 
 ```toml
+[llm]
+provider = "openrouter"
+openrouter_api_key = "your-openrouter-key"
+
 [db]
 database_url = "postgres://user:pass@host:5432/db?sslmode=disable"
 ```

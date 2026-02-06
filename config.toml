@@ -1,5 +1,9 @@
-# InspoFlow v3 配置文件
-# 优先级：CLI 参数 > 环境变量 > config.toml > 默认值
+# InspoFlow 配置文件
+# 优先级：CLI 参数 > config.toml > 默认值
+#
+# 生产环境建议：
+# - 不要把真实 API Key 提交到 Git
+# - 建议把包含密钥的 config 放到仓库外（如 /etc/inspoflow/config.toml），并设置文件权限
 
 [llm]
 # 供应商: "vertex" (推荐) | "openrouter" | "volcengine" | "anyaigc"
@@ -46,5 +50,5 @@ write_viewer_json = true
 
 [db]
 # DB Worker 会消费 Postgres 的 project_parse_jobs 队列。
-# 优先级：CLI 参数 --database-url > 环境变量 DATABASE_URL > 这里的 database_url
+# 优先级：CLI 参数 --database-url > 这里的 database_url
 database_url = "postgres://postgres:postgres@localhost:5432/inspoflow?sslmode=disable"

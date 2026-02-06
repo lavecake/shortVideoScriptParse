@@ -43,13 +43,14 @@ def run_tps_test(
 
     # 设置 API Key
     if api_key:
-        env_keys = {
-            "vertex": "VERTEX_API_KEY",
-            "openrouter": "OPENROUTER_API_KEY",
-            "volcengine": "ARK_API_KEY",
-            "anyaigc": "ANYAIGC_API_KEY",
-        }
-        os.environ[env_keys.get(provider, "ANYAIGC_API_KEY")] = api_key
+        if provider == "vertex":
+            cfg.llm.vertex_api_key = api_key
+        elif provider == "openrouter":
+            cfg.llm.openrouter_api_key = api_key
+        elif provider == "volcengine":
+            cfg.llm.volcengine_api_key = api_key
+        elif provider == "anyaigc":
+            cfg.llm.anyaigc_api_key = api_key
 
     print(f"\n{'=' * 60}")
     print(f"TPS 测试 - {provider.upper()}")

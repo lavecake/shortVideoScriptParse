@@ -7,7 +7,6 @@ v3 变更：
 
 from __future__ import annotations
 
-import os
 import sys
 from dataclasses import dataclass, field
 
@@ -107,20 +106,9 @@ class Config:
     def api_key(self) -> str:
         """根据 provider 获取对应的 API Key
         
-        优先级: 环境变量 > 配置文件 > 默认值(空)
+        优先级: config.toml > 默认值(空)
         """
-        # 1. 尝试从环境变量获取
-        provider_env_keys = {
-            "vertex": "VERTEX_API_KEY",
-            "openrouter": "OPENROUTER_API_KEY",
-            "volcengine": "ARK_API_KEY",
-            "anyaigc": "ANYAIGC_API_KEY",
-        }
-        env_var = provider_env_keys.get(self.llm.provider, "ARK_API_KEY")
-        if key := os.environ.get(env_var):
-            return key
-            
-        # 2. 尝试从配置对象获取
+        # 仅从配置对象获取（不读取环境变量）
         provider_config_keys = {
             "vertex": self.llm.vertex_api_key,
             "openrouter": self.llm.openrouter_api_key,
@@ -130,12 +118,13 @@ class Config:
         if key := provider_config_keys.get(self.llm.provider):
             return key
             
-        # 3. 错误处理 (仅当两者都未找到时)
-        raise ValueError(f"未找到 {self.llm.provider} 的 API Key (请设置环境变量 {env_var} 或在 config.toml 中配置)")
+        raise ValueError(
+            f"未找到 {self.llm.provider} 的 API Key（请在 config.toml 的 [llm] 中配置对应的 *_api_key）"
+        )
 
 
 def load_config(config_path: Path | str = "config.toml") -> Config:
-    """加载配置，优先级：环境变量 > config.toml > 默认值"""
+    """加载配置，优先级：config.toml > 默认值"""
     cfg = Config()
 
     config_path = Path(config_path)
@@ -154,7 +143,6 @@ def load_config(config_path: Path | str = "config.toml") -> Config:
             data = tomllib.load(f)
         cfg = _merge_config(cfg, data)
 
-    cfg = _apply_env_overrides(cfg)
     return cfg
 
 
@@ -204,25 +192,4 @@ def _merge_config(cfg: Config, data: dict[str, Any]) -> Config:
         if "shot_style" in pipe and pipe["shot_style"] in ("faithful", "creative"):
             cfg.shot_style = ShotStyle(pipe["shot_style"])
 
-    return cfg
-
-
-def _apply_env_overrides(cfg: Config) -> Config:
-    """应用环境变量覆盖"""
-    # Provider 切换
-    if provider := os.environ.get("LLM_PROVIDER"):
-        cfg.llm.provider = provider
-    # Vertex AI 环境变量
-    if vertex_model := os.environ.get("VERTEX_MODEL"):
-        cfg.llm.vertex_model = vertex_model
-    if thinking := os.environ.get("VERTEX_THINKING_LEVEL"):
-        cfg.llm.vertex_thinking_level = thinking
-    # 兼容原有环境变量（用于火山引擎）
-    if base_url := os.environ.get("ARK_BASE_URL"):
-        cfg.llm.volcengine_base_url = base_url
-    if ark_model := os.environ.get("ARK_MODEL"):
-        cfg.llm.volcengine_model = ark_model
-    # AnyAIGC 环境变量
-    if anyaigc_model := os.environ.get("ANYAIGC_MODEL"):
-        cfg.llm.anyaigc_model = anyaigc_model
     return cfg

@@ -10,7 +10,7 @@ Design goals:
 - Transactional persistence per job.
 
 Runtime:
-  export DATABASE_URL='postgres://...'
+  # Put DATABASE_URL and LLM keys into config.toml
   python -m inspoflow_v1.db_worker --config config.toml
 
 Or, if installed as a package:
@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-import os
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -392,12 +391,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--database-url",
-        default=os.environ.get("DATABASE_URL", ""),
-        help="Postgres connection string (or set DATABASE_URL). If empty, falls back to [db].database_url in config.toml",
+        default="",
+        help="Postgres connection string. If empty, uses [db].database_url in config.toml",
     )
     parser.add_argument(
         "--config",
-        default=os.environ.get("INSPOFLOW_CONFIG", "config.toml"),
+        default="config.toml",
         help="AI config.toml path (default: config.toml)",
     )
     parser.add_argument("--batch-size", type=int, default=5)
@@ -419,7 +418,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not database_url:
         raise SystemExit(
-            "DATABASE_URL is empty (set --database-url, env DATABASE_URL, or [db].database_url in config.toml)"
+            "DATABASE_URL is empty (set --database-url or [db].database_url in config.toml)"
         )
 
     conn = psycopg.connect(database_url, autocommit=False)
