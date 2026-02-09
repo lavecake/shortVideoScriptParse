@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates \
+  && apt-get install -y --no-install-recommends ca-certificates antiword catdoc \
   && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml README.md ./
@@ -22,4 +22,3 @@ RUN mkdir -p /etc/inspoflow /data/inspoflow/output
 
 # Default: run DB worker (override command for one-off CLI job)
 CMD ["inspoflow-db-worker", "--config", "/etc/inspoflow/config.toml", "--batch-size", "5", "--poll-interval", "2"]
-

@@ -20,10 +20,16 @@ Or, if installed as a package:
 from __future__ import annotations
 
 import argparse
+import io
 import logging
+import shutil
+import subprocess
+import tempfile
 import time
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import urlparse
+from zipfile import BadZipFile, ZipFile
 
 import requests
 
@@ -51,12 +57,260 @@ class ParseJobRow:
     style_code: str
 
 
+def _charset_from_content_type(content_type: str) -> str | None:
+    for part in content_type.split(";")[1:]:
+        part = part.strip()
+        if not part:
+            continue
+        k, sep, v = part.partition("=")
+        if sep and k.strip().lower() == "charset":
+            charset = v.strip().strip('"').strip("'")
+            return charset or None
+    return None
+
+
+def _decode_response_text(resp: requests.Response) -> str:
+    raw = resp.content
+    if not raw:
+        return ""
+
+    content_type = resp.headers.get("Content-Type", "")
+
+    def _looks_like_doc() -> bool:
+        url_path = urlparse(resp.url).path.lower()
+        if url_path.endswith(".doc") and not url_path.endswith(".docx"):
+            return True
+        ct = content_type.lower()
+        if "application/msword" in ct or "vnd.ms-word" in ct:
+            return True
+        return False
+
+    def _looks_like_docx() -> bool:
+        # docx is a ZIP container; detect by URL suffix and/or content-type.
+        # COS often serves application/octet-stream, so URL suffix matters.
+        url_path = urlparse(resp.url).path.lower()
+        if url_path.endswith(".docx"):
+            return True
+        ct = content_type.lower()
+        if "officedocument.wordprocessingml.document" in ct:
+            return True
+        return False
+
+    if raw.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1") and _looks_like_doc():
+        return _extract_text_from_doc_bytes(raw, url=resp.url, content_type=content_type)
+
+    if raw.startswith(b"PK\x03\x04") and _looks_like_docx():
+        return _extract_text_from_docx_bytes(raw, url=resp.url, content_type=content_type)
+
+    binary_signatures: list[tuple[bytes, str]] = [
+        (b"%PDF-", "PDF"),
+        (b"PK\x03\x04", "ZIP (docx/xlsx/pptx)"),
+        (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1", "OLE2 (doc/xls/ppt)"),
+        (b"\x89PNG\r\n\x1a\n", "PNG"),
+        (b"\xff\xd8\xff", "JPEG"),
+        (b"GIF87a", "GIF"),
+        (b"GIF89a", "GIF"),
+    ]
+    for sig, kind in binary_signatures:
+        if raw.startswith(sig):
+            raise ValueError(
+                f"script_url response looks like {kind} binary, not plain text. "
+                f"url={resp.url!r} content_type={content_type!r}"
+            )
+
+    candidates: list[str] = []
+    late_candidates: list[str] = []
+
+    header_charset = _charset_from_content_type(content_type)
+    if header_charset:
+        candidates.append(header_charset)
+    elif resp.encoding:
+        # Requests may default to ISO-8859-1 for some text/* responses without charset, which will
+        # "successfully" decode any bytes but often produces garbage for non-Latin sources.
+        # Treat it as a late fallback unless it was explicitly specified by the server.
+        enc_norm = resp.encoding.strip().lower()
+        if enc_norm in {"iso-8859-1", "latin-1"}:
+            late_candidates.append(resp.encoding)
+        else:
+            candidates.append(resp.encoding)
+
+    # Most script sources are UTF-8, but we also see BOM and common Chinese encodings in the wild.
+    candidates.extend(["utf-8", "utf-8-sig"])
+    candidates.append("utf-16")
+
+    apparent = getattr(resp, "apparent_encoding", None)
+    if apparent:
+        candidates.append(apparent)
+
+    candidates.extend(["gb18030", "gbk", "big5"])
+
+    # Last-resort "never fails" byte-to-char mapping. We still try strict decoding first.
+    candidates.extend(late_candidates)
+    candidates.append("latin-1")
+
+    seen: set[str] = set()
+    errors: list[str] = []
+    for enc in candidates:
+        enc_norm = enc.strip().lower()
+        if not enc_norm or enc_norm in seen:
+            continue
+        seen.add(enc_norm)
+        try:
+            text = raw.decode(enc_norm, errors="strict")
+            if enc_norm == "latin-1":
+                logger.warning(
+                    "Decoded response using latin-1 fallback; text may be garbled. url=%s content_type=%r",
+                    resp.url,
+                    content_type,
+                )
+            return text
+        except Exception as e:
+            errors.append(f"{enc_norm}: {type(e).__name__}: {e}")
+
+    # Should be unreachable because latin-1 always succeeds, but keep a clear error if it happens.
+    snippet = raw[:64]
+    snippet_hex = " ".join(f"{b:02x}" for b in snippet)
+    raise ValueError(
+        "Failed to decode HTTP response as text. "
+        f"content_type={content_type!r} url={resp.url!r} "
+        f"first_bytes_hex={snippet_hex} decode_errors={errors[:5]!r}"
+    )
+
+
+def _extract_text_from_docx_bytes(raw: bytes, url: str, content_type: str) -> str:
+    # Minimal docx extractor: reads word/document.xml and concatenates w:t nodes.
+    # Avoids adding heavy dependencies (python-docx) and keeps worker self-contained.
+    #
+    # Security: only reads a small, known set of entries and refuses huge XML.
+    import xml.etree.ElementTree as ET
+
+    max_xml_bytes = 10 * 1024 * 1024  # 10MB should be plenty for scripts
+    try:
+        with ZipFile(io.BytesIO(raw)) as zf:
+            try:
+                info = zf.getinfo("word/document.xml")
+            except KeyError as e:
+                raise ValueError(f"Invalid docx: missing word/document.xml. url={url!r}") from e
+
+            if info.file_size > max_xml_bytes:
+                raise ValueError(
+                    "Refusing to parse unusually large docx XML. "
+                    f"url={url!r} content_type={content_type!r} xml_bytes={info.file_size}"
+                )
+
+            xml_bytes = zf.read(info)
+    except BadZipFile as e:
+        raise ValueError(f"Invalid docx zip container. url={url!r} content_type={content_type!r}") from e
+
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError as e:
+        raise ValueError(f"Invalid docx XML. url={url!r} content_type={content_type!r}") from e
+
+    def local(tag: str) -> str:
+        if "}" in tag:
+            return tag.split("}", 1)[1]
+        return tag
+
+    paragraphs: list[str] = []
+    current_runs: list[str] = []
+
+    for elem in root.iter():
+        t = local(elem.tag)
+        if t == "p":
+            if current_runs:
+                paragraphs.append("".join(current_runs))
+                current_runs = []
+            continue
+        if t == "t" and elem.text:
+            current_runs.append(elem.text)
+        if t == "tab":
+            current_runs.append("\t")
+        if t == "br":
+            current_runs.append("\n")
+
+    if current_runs:
+        paragraphs.append("".join(current_runs))
+
+    text = "\n".join(p.strip() for p in paragraphs if p.strip())
+    if not text.strip():
+        raise ValueError(f"Extracted empty text from docx. url={url!r} content_type={content_type!r}")
+    return text
+
+
+def _decode_bytes_as_text(raw: bytes) -> str:
+    # Best-effort decoding for outputs from external converters.
+    if not raw:
+        return ""
+    candidates = ["utf-8", "utf-8-sig", "gb18030", "gbk", "big5", "utf-16", "latin-1"]
+    last_err: Exception | None = None
+    for enc in candidates:
+        try:
+            return raw.decode(enc, errors="strict")
+        except Exception as e:
+            last_err = e
+            continue
+    raise ValueError(f"Failed to decode converter output. last_error={last_err!r}")
+
+
+def _extract_text_from_doc_bytes(raw: bytes, url: str, content_type: str) -> str:
+    # Legacy .doc is a binary OLE2 container. Parsing it correctly in pure Python is complex,
+    # so we rely on a small system tool in the container image.
+    #
+    # Supported tools:
+    # - catdoc: generally good for extracting plain text
+    # - antiword: fallback extractor
+    catdoc = shutil.which("catdoc")
+    antiword = shutil.which("antiword")
+    tool = catdoc or antiword
+    if not tool:
+        raise ValueError(
+            "script_url is a legacy .doc file, but neither 'catdoc' nor 'antiword' is available. "
+            f"url={url!r} content_type={content_type!r}"
+        )
+
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(prefix="inspoflow_", suffix=".doc", delete=False) as f:
+            tmp_path = f.name
+            f.write(raw)
+
+        cmd = [tool, tmp_path]
+        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if proc.returncode != 0:
+            stderr = _decode_bytes_as_text(proc.stderr[:4096])
+            raise ValueError(
+                f"Failed to extract text from .doc via {tool!r}. "
+                f"url={url!r} content_type={content_type!r} stderr={stderr!r}"
+            )
+
+        text = _decode_bytes_as_text(proc.stdout)
+        if not text.strip():
+            raise ValueError(
+                f"Extracted empty text from .doc via {tool!r}. url={url!r} content_type={content_type!r}"
+            )
+        return text
+    finally:
+        if tmp_path:
+            try:
+                # Best-effort cleanup.
+                import os
+
+                os.unlink(tmp_path)
+            except Exception:
+                pass
+
+
 def _fetch_text_from_url(url: str, timeout_s: float = 30.0) -> str:
-    """Download UTF-8 text from URL (follows redirects)."""
+    """Download text from URL (follows redirects).
+
+    Historically we assumed UTF-8, but real-world sources may be UTF-8-SIG or other encodings
+    (e.g. GB18030/GBK). We try a small set of reasonable decoders to avoid failing jobs due to
+    encoding mismatches.
+    """
     resp = requests.get(url, allow_redirects=True, timeout=timeout_s)
     resp.raise_for_status()
-    # Always decode as UTF-8 (matches current API behavior).
-    return resp.content.decode("utf-8")
+    return _decode_response_text(resp)
 
 
 def claim_queued_parse_jobs(conn: "psycopg.Connection[Any]", batch_size: int) -> list[ParseJobRow]:
